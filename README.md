@@ -6,7 +6,7 @@ Professional portfolio for Ankul Choudhry — Senior Engineering Manager.
 
 ## Overview
 
-Portfolio showcasing 14+ years of experience building scalable platforms in fintech, insurance, and e-commerce.
+Portfolio showcasing 15 years of experience (6+ years in engineering leadership) building scalable platforms in fintech, insurance, and e-commerce.
 
 ### Sections
 
@@ -18,7 +18,7 @@ Portfolio showcasing 14+ years of experience building scalable platforms in fint
 ### Related Sites
 
 - [ankul.co.in](https://ankul.co.in) — Main landing page
-- [Engineering with Intent](https://ankul.co.in/engineering-with-intent/) — Architecture decisions and operating practices
+- [Engineering with Intent](https://engineering.ankul.co.in) — Architecture decisions and operating practices
 
 ## Tech Stack
 

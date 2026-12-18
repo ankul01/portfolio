@@ -6,7 +6,7 @@ Personal portfolio website for **Ankul Choudhry** — Engineering Leader.
 
 - **Live URL**: https://portfolio.ankul.co.in/
 - **Repository**: https://github.com/ankul01/portfolio
-- **Deploy Branch**: `gh-pages`
+- **Deploy Branch**: `main`
 
 ---
 
@@ -106,12 +106,12 @@ export default nextConfig;
 
 ### GitHub Actions Workflow
 
-Deploys from `gh-pages` branch on push.
+Deploys from `main` branch on push.
 
 **Trigger deployment manually:**
 1. Go to: https://github.com/ankul01/portfolio/actions
 2. Select "Deploy to GitHub Pages"
-3. Click "Run workflow" → Select `gh-pages` → Run
+3. Click "Run workflow" → Select `main` → Run
 
 ### Local Build & Test
 
@@ -128,10 +128,10 @@ npx serve out -p 3001
 ### Deploy Commands
 
 ```bash
-# Commit and push to gh-pages
+# Commit and push to main
 git add .
 git commit -m "your message"
-git push origin gh-pages
+git push origin main
 ```
 
 ---
@@ -158,7 +158,7 @@ git push origin gh-pages
 - Leadership impact section
 
 **Role Progressions:**
-- **Acko**: Senior Engineering Manager (Oct 2025–Present), Engineering Manager (Dec 2022–Sep 2025)
+- **Acko**: Senior Engineering Manager (Oct 2025–Jun 2026), Engineering Manager (Dec 2022–Sep 2025)
 - **Snapdeal**: Lead Software Engineer → Engineering Manager (Jan 2018–Nov 2022)
 - **Nagarro**: Software Developer → Senior Developer → Technical Lead (2011–2017)
 
