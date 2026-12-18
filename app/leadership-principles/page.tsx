@@ -1,4 +1,14 @@
+import type { Metadata } from 'next';
 import Layout from '@/components/Layout';
+
+export const metadata: Metadata = {
+  title: 'Leadership Principles — Ankul Choudhry',
+  description:
+    'How I lead engineering teams: staying technical, building for predictability, investing in AI-assisted craft (~30% faster delivery), and compounding team ownership.',
+  alternates: {
+    canonical: '/leadership-principles/',
+  },
+};
 
 export default function LeadershipPrinciplesPage() {
   return (
@@ -24,7 +34,7 @@ export default function LeadershipPrinciplesPage() {
         <p>I refuse to let that happen.</p>
         
         <p>
-          At Acko, I remain hands-on across architecture reviews, critical backend components, and system 
+          At Acko, I stayed hands-on across architecture reviews, critical backend components, and system 
           design decisions. When we migrated our highest-traffic partner to a new core platform, I wasn&apos;t 
           watching from the sidelines. I was in the architecture reviews, challenging assumptions, and 
           reviewing rollback plans.
@@ -58,7 +68,7 @@ export default function LeadershipPrinciplesPage() {
           not a sign of a strong team.</strong>
         </p>
         
-        <p>At Acko, I&apos;ve built delivery practices designed to eliminate the need for heroics:</p>
+        <p>At Acko, I built delivery practices designed to eliminate the need for heroics:</p>
         
         <ul>
           <li>
@@ -99,10 +109,10 @@ export default function LeadershipPrinciplesPage() {
         </p>
         
         <p>
-          I&apos;ve been exploring <strong>AI-assisted development workflows</strong> with my teams, and 
-          we&apos;ve seen measurable reduction in development cycle time. But the number isn&apos;t the point. 
-          The point is creating a culture where engineers are encouraged to{' '}
-          <strong>experiment with new tools and approaches</strong> rather than defaulting to what&apos;s familiar.
+          With my teams at Acko, I rolled out <strong>AI-assisted development workflows</strong> that delivered{' '}
+          <strong>~30% faster delivery</strong> while keeping human code/design reviews and automated test gates
+          non-negotiable. Speed without quality gates creates rework; the point is creating a culture where engineers are encouraged to{' '}
+          <strong>experiment with new tools and approaches</strong> safely rather than defaulting to what&apos;s familiar.
         </p>
         
         <p>
@@ -134,8 +144,8 @@ export default function LeadershipPrinciplesPage() {
         </p>
         
         <p>
-          At Acko, I&apos;ve scaled engineering teams from small squads to a{' '}
-          <strong>15+ person organization</strong> spanning multiple business lines. But scaling isn&apos;t just 
+          At Acko, I scaled engineering from 1 team (8 engineers) to{' '}
+          <strong>3 product-aligned teams (20 engineers)</strong> spanning multiple business lines. But scaling isn&apos;t just 
           about headcount. It&apos;s about building the conditions where people grow into the best version of 
           their engineering selves.
         </p>
@@ -182,7 +192,7 @@ export default function LeadershipPrinciplesPage() {
           but the business impact, the stakeholder alignment, and the operational follow-through.
         </p>
         
-        <p>At Acko, this has meant:</p>
+        <p>At Acko, this meant:</p>
         
         <ul>
           <li>

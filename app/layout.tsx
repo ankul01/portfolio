@@ -16,8 +16,32 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ankul Choudhry — Portfolio",
-  description: "Senior Engineering Manager. 14+ years building scalable platforms in fintech, insurance, and e-commerce.",
+  metadataBase: new URL('https://portfolio.ankul.co.in'),
+  title: 'Ankul Choudhry — Senior Engineering Manager | Payments, Insurtech & AI Platforms',
+  description:
+    '15 years building high-scale platforms and engineering orgs (6+ yrs EM) across payments, embedded insurance, and AI-agent workflows.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Ankul Choudhry — Portfolio',
+    title: 'Ankul Choudhry — Senior Engineering Manager | Payments, Insurtech & AI Platforms',
+    description:
+      '15 years building high-scale platforms and engineering orgs (6+ yrs EM) across payments, embedded insurance, and AI-agent workflows.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Ankul Choudhry — Senior Engineering Manager',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Ankul Choudhry — Senior Engineering Manager | Payments, Insurtech & AI Platforms',
+    description:
+      '15 years building high-scale platforms and engineering orgs (6+ yrs EM) across payments, embedded insurance, and AI-agent workflows.',
+    images: ['/og-image.png'],
+  },
 };
 
 export default function RootLayout({

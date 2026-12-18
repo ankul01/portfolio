@@ -9,9 +9,10 @@ export interface HeaderNavItem {
 }
 
 export const headerNavItems: HeaderNavItem[] = [
-  { title: 'About Me', href: '/about' },
-  { title: 'Leadership Principles', href: '/leadership-principles' },
-  { title: 'Architecture Decisions', href: '/architecture-decisions' },
+  { title: 'Overview', href: '/' },
+  { title: 'Experience', href: '/about' },
+  { title: 'Architecture', href: '/architecture-decisions' },
+  { title: 'Leadership', href: '/leadership-principles' },
 ];
 
 export const sidebarConfig: Record<string, NavItem[]> = {

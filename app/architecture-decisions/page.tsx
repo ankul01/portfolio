@@ -1,4 +1,14 @@
+import type { Metadata } from 'next';
 import Layout from '@/components/Layout';
+
+export const metadata: Metadata = {
+  title: 'Architecture Decisions — Ankul Choudhry',
+  description:
+    'Production architecture deep dives: Acko Embedded Insurance (~2K RPS, 60M+ txns/mo, p99 <200 ms, 100+ partners, ~$35M) and Snapdeal Payments (~10K RPS, 3.5x prepaid lift).',
+  alternates: {
+    canonical: '/architecture-decisions/',
+  },
+};
 
 export default function ArchitectureDecisionsPage() {
   return (
@@ -199,9 +209,9 @@ export default function ArchitectureDecisionsPage() {
 
         <h3>Platform Results</h3>
         <ul>
-          <li>High-throughput traffic at peak with zero-downtime migrations</li>
-          <li>Hundreds of dealers onboarded with real-time settlement</li>
-          <li>Full regulatory compliance across all partners</li>
+          <li><strong>~2K RPS and 60M+ transactions/month</strong> with zero-downtime migrations</li>
+          <li><strong>p99 latency reduced from ~500 ms to &lt;200 ms</strong> at <strong>99.9% uptime</strong>; on-call alerts cut from <strong>300+ to &lt;40/month</strong></li>
+          <li><strong>100+ partners</strong> onboarded, enabling a <strong>~$35M revenue line</strong></li>
           <li>Zero regulatory non-compliances across audits</li>
         </ul>
       </section>
@@ -255,9 +265,9 @@ export default function ArchitectureDecisionsPage() {
 
         <h3>Results</h3>
         <ul>
-          <li>Engineering efficiency improved significantly by eliminating redundant integration logic</li>
-          <li>New partner integration timelines reduced substantially</li>
-          <li>Directly enabled rapid launches of multiple new product lines</li>
+          <li>Standardized APIs, auth, and configuration across <strong>100+ partners</strong>, enabling a <strong>~$35M revenue line</strong></li>
+          <li>Eliminated redundant integration logic across 3 product-aligned teams (20 engineers)</li>
+          <li>Directly enabled rapid launches of multiple new product lines and reusable AI fraud detection across 2 product lines</li>
         </ul>
       </section>
 
@@ -295,9 +305,8 @@ export default function ArchitectureDecisionsPage() {
 
         <h3>Results</h3>
         <ul>
-          <li>Onboarding time reduced from days to hours</li>
-          <li>Many partners onboarded with near-zero engineering involvement</li>
-          <li>Internal throughput improved significantly</li>
+          <li>Onboarding time reduced from <strong>~1 week to ~2 hours</strong> across <strong>30+ workflows</strong></li>
+          <li>Self-service partner setup with near-zero engineering involvement</li>
           <li>Framework reused across all business lines for partner setup</li>
         </ul>
       </section>
@@ -353,15 +362,15 @@ export default function ArchitectureDecisionsPage() {
       </section>
 
       <section id="payments-checkout">
-        <h2>Payments &amp; Checkout Platform (E-commerce)</h2>
+        <h2>Payments &amp; Checkout Platform (Snapdeal)</h2>
         <p className="text-gray-600 italic">
-          Architecture decisions for systems handling high-throughput traffic during flash sales.
+          Architecture decisions for systems handling ~10K RPS during peak e-commerce events.
         </p>
 
         <h3>The Context</h3>
         <p>
-          At a major e-commerce company, I led checkout, payments, and order management — platforms that{' '}
-          <strong>could not go down</strong> during flash sales and high-traffic events. This was where I 
+          At <strong>Snapdeal</strong>, I led 3 teams (12+ engineers) owning checkout, payments, and order management — platforms that{' '}
+          <strong>could not go down</strong> at ~10K RPS during flash sales and high-traffic events. This was where I 
           learned to think about scale, reliability, and the operational reality of mission-critical systems.
         </p>
 
@@ -390,11 +399,11 @@ export default function ArchitectureDecisionsPage() {
         </p>
         <p><strong>The decision:</strong> Integrated multiple payment providers with:</p>
         <ul>
-          <li>Automatic retry with provider rotation on failure</li>
+          <li>Automatic retry with gateway success-rate failover, idempotency, and automated reconciliation</li>
           <li>Configurable routing rules (cost optimization, success rate)</li>
-          <li>Health monitoring with circuit breakers</li>
+          <li>Health monitoring with circuit breakers, plus UPI collect/intent flows and decoupled checkout from the storefront</li>
         </ul>
-        <p><strong>The result:</strong> Very high payment success rate through intelligent multi-provider routing.</p>
+        <p><strong>The result:</strong> <strong>3.5x prepaid conversion lift</strong> via intelligent gateway failover and <strong>+~2% prepaid lift</strong> from UPI collect/intent.</p>
 
         <h4>Decision 3: Flash Sale Concurrency Patterns</h4>
         <p>
@@ -457,7 +466,7 @@ export default function ArchitectureDecisionsPage() {
         <h3>Results</h3>
         <ul>
           <li><strong>Zero downtime</strong> during migration — including the highest-traffic partner</li>
-          <li>Uptime and infrastructure efficiency improved significantly</li>
+          <li><strong>99.9% uptime</strong>, <strong>p99 &lt;200 ms</strong> (from ~500 ms), and on-call alerts reduced from <strong>300+ to &lt;40/month</strong></li>
           <li>Unified platform across all business lines, enabling faster releases</li>
           <li>Platform ready for new product lines</li>
         </ul>

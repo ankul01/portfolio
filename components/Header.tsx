@@ -10,6 +10,9 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isActive = (href: string) => {
+    if (href === '/') {
+      return pathname === '/';
+    }
     return pathname === href || pathname.startsWith(href + '/');
   };
 
@@ -17,7 +20,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center">
-          <Link href="/about" className="text-xl font-semibold text-gray-900">
+          <Link href="/" className="text-xl font-semibold text-gray-900">
             Ankul Choudhry
           </Link>
         </div>
@@ -37,6 +40,14 @@ export default function Header() {
               {item.title}
             </Link>
           ))}
+          <a
+            href="/Ankul_Choudhry_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-900 hover:bg-gray-50 transition-colors"
+          >
+            Resume
+          </a>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -77,6 +88,15 @@ export default function Header() {
                 {item.title}
               </Link>
             ))}
+            <a
+              href="/Ankul_Choudhry_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 block rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-center text-base font-medium text-gray-900 hover:bg-gray-100"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Resume (PDF)
+            </a>
           </nav>
         </div>
       )}
