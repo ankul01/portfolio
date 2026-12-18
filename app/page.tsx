@@ -211,14 +211,6 @@ export default function Home() {
           >
             Resume PDF
           </a>
-          <a
-            href="https://ankul.co.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-500 hover:text-gray-900"
-          >
-            ankul.co.in ↗
-          </a>
         </div>
       </footer>
     </div>

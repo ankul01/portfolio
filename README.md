@@ -15,11 +15,6 @@ Portfolio showcasing 15 years of experience (6+ years in engineering leadership)
 - **System Designs** — Architecture patterns and decisions
 - **Case Studies** — Real-world project deep dives
 
-### Related Sites
-
-- [ankul.co.in](https://ankul.co.in) — Main landing page
-- [Engineering with Intent](https://engineering.ankul.co.in) — Architecture decisions and operating practices
-
 ## Tech Stack
 
 - **Framework**: [Next.js 16](https://nextjs.org/) with App Router
