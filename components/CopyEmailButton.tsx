@@ -8,7 +8,13 @@ const buttonOutline =
   'inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium whitespace-nowrap text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-surface';
 
 /** One-click copy of the email address, joined to a mailto link. */
-export function CopyEmailButton({ className = '' }: { className?: string }) {
+export function CopyEmailButton({
+  className = '',
+  label = 'Copy Email',
+}: {
+  className?: string;
+  label?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -38,7 +44,7 @@ export function CopyEmailButton({ className = '' }: { className?: string }) {
         ) : (
           <Copy aria-hidden className="size-4 text-muted-foreground" />
         )}
-        <span aria-live="polite">{copied ? 'Copied' : 'Copy Email'}</span>
+        <span aria-live="polite">{copied ? 'Copied' : label}</span>
       </button>
       <a
         href={`mailto:${EMAIL}`}
