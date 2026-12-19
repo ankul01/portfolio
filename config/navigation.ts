@@ -45,6 +45,8 @@ export const sidebarConfig: Record<string, NavItem[]> = {
     { title: 'Overview', href: '#overview' },
     { title: 'Pipeline Architecture', href: '#pipeline-architecture' },
     { title: 'Tier 1 vs. Tier 2', href: '#two-tier-architecture' },
+    { title: 'System in Action', href: '#system-in-action' },
+    { title: 'Key Capabilities', href: '#capabilities' },
     { title: 'Governance & Guardrails', href: '#governance-and-guardrails' },
     { title: 'Outcomes & Lessons', href: '#outcomes-and-lessons' },
     { title: 'Exploration Lab (In Design)', href: '#exploration-lab' },

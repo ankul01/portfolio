@@ -1,5 +1,16 @@
 import type { Metadata } from 'next';
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Layers,
+  LayoutDashboard,
+  Rocket,
+  ShieldCheck,
+  Workflow,
+  Zap,
+} from 'lucide-react';
 import { Fragment } from 'react';
 import Layout from '@/components/Layout';
 
@@ -29,6 +40,96 @@ const pipelineStages = [
   { step: '05', title: 'AI PR Review & Guardrails', detail: 'CI, Gitleaks & lint', gate: false },
   { step: '06', title: 'Fix & Merge', detail: 'Iterate & land cleanly', gate: false },
 ];
+
+const capabilityCards = [
+  {
+    index: '01',
+    title: 'Spec-First Governed SDLC',
+    description:
+      'Enforces end-to-end plan → revise → human approve → code → AI review → /fix lifecycles via reusable GitHub Actions workflows.',
+    icon: Workflow,
+  },
+  {
+    index: '02',
+    title: 'Fail-Closed Guardrails & Security',
+    description:
+      'Mandatory human sign-off before coding, protected-path rules preventing agents from modifying CI governance, and automated Gitleaks secret scanning.',
+    icon: ShieldCheck,
+  },
+  {
+    index: '03',
+    title: 'Model-Decoupled Architecture',
+    description:
+      'Decouples workflow orchestration from specific LLM backends through modular provider adapters (Gemini, Ollama, custom CLI), avoiding single-vendor lock-in.',
+    icon: Layers,
+  },
+  {
+    index: '04',
+    title: 'Zero-Cost Tier 1 Bootstrap',
+    description:
+      'Single-command install.sh onboarding lets any repository adopt the governed pipeline at $0 infrastructure cost.',
+    icon: Zap,
+  },
+  {
+    index: '05',
+    title: 'Tier 2 Full-Stack Control Plane',
+    description:
+      'Next.js, Drizzle ORM, Neon Postgres, and Vercel dashboard syncing GitHub webhooks, requirement backlogs, and deployment status.',
+    icon: LayoutDashboard,
+  },
+  {
+    index: '06',
+    title: 'Proven End-to-End Dogfooding',
+    description:
+      'Validated across real Spring Boot, Python/FastAPI, and Next.js repositories (~40 tasks, ~275 PRs shipped), including running its own releases.',
+    icon: Rocket,
+  },
+] as const;
+
+function ScreenshotFrame({
+  label,
+  src,
+  width,
+  height,
+  alt,
+  caption,
+}: {
+  label: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}) {
+  return (
+    <figure className="min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_3px_rgba(15,23,42,0.06),0_8px_24px_rgba(15,23,42,0.04)]">
+      <div className="flex items-center gap-2.5 border-b border-border bg-surface px-3 py-2.5 sm:px-4">
+        <span className="flex gap-1" aria-hidden>
+          <span className="size-2 rounded-full bg-border-strong/60" />
+          <span className="size-2 rounded-full bg-border-strong/45" />
+          <span className="size-2 rounded-full bg-border-strong/30" />
+        </span>
+        <span className="metric truncate text-[0.6875rem] tracking-[0.04em] text-muted-foreground uppercase">
+          {label}
+        </span>
+      </div>
+      <div className="bg-background p-1 sm:p-1.5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          width={width}
+          height={height}
+          alt={alt}
+          loading="lazy"
+          className="block h-auto w-full"
+        />
+      </div>
+      <figcaption className="border-t border-border px-4 py-3 text-[0.8125rem] leading-relaxed text-ink-secondary italic sm:px-5 sm:py-4 sm:text-sm">
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function AgentFactoryPage() {
   const pageHeader = (
@@ -199,7 +300,63 @@ export default function AgentFactoryPage() {
         </div>
       </section>
 
-      {/* 4. Governance & Guardrails */}
+      {/* 4. System in Action */}
+      <section id="system-in-action" className="scroll-mt-24 pt-12 sm:pt-16">
+        <SectionHeading label="Production captures" title="System in Action (Real Production Captures)" />
+        <p className="mb-8 max-w-[72ch] text-[0.9375rem] leading-relaxed text-ink-secondary sm:text-base">
+          Sanitized screenshots from live Tier 1 CI governance and the Tier 2 control plane — illustrating how
+          engineering leads track governed requirement lifecycles end to end.
+        </p>
+
+        <div className="space-y-10 sm:space-y-12">
+          <ScreenshotFrame
+            label="Tier 2 · Control Plane Dashboard"
+            src="/images/agent-factory-dashboard.png"
+            width={1483}
+            height={1478}
+            alt="Agent Factory Mission Control dashboard showing pipeline table with requirement statuses, plan approvals, code PRs, review gates, and deployment links"
+            caption="Tier 2 Control Plane (Next.js, Drizzle, Neon, Vercel): Gives engineering leads single-pane visibility into requirement lifecycles, human approval gates, PR status, and deployments."
+          />
+          <ScreenshotFrame
+            label="Tier 2 · Requirement Plan & Lifecycle"
+            src="/images/agent-factory-task-detail.png"
+            width={1483}
+            height={1407}
+            alt="Agent Factory task detail view with versioned plan tasks, file scope list, and human approval history for a requirement"
+            caption="Spec-First Requirement Breakdown: Tracks each requirement from backlog to deployment with atomic multi-service plan tasks, file-level scope, and versioned human approval history."
+          />
+          <ScreenshotFrame
+            label="Tier 1 · GitHub Actions Governance"
+            src="/images/agent-factory-governance.png"
+            width={1270}
+            height={1072}
+            alt="GitHub pull request checks showing Agent Factory Tier 1 workflows including plan approval, AI PR review, protected paths, and secret scanning on a merged PR"
+            caption="Tier 1 CI Governance (GitHub Actions): Enforces fail-closed plan approval, automated AI PR review, protected paths, and secret scanning directly inside standard GitHub workflows."
+          />
+        </div>
+      </section>
+
+      {/* 5. Key Capabilities */}
+      <section id="capabilities" className="scroll-mt-24 pt-12 sm:pt-16">
+        <SectionHeading label="Shipped capabilities" title="Key Capabilities Shipped" />
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {capabilityCards.map((card) => {
+            const Icon = card.icon;
+            return (
+              <article key={card.index} className="flex flex-col bg-card p-5 sm:p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="metric text-sm text-muted-foreground">{card.index}</span>
+                  <Icon aria-hidden className="size-4 shrink-0 text-primary/80" />
+                </div>
+                <h3 className="mt-3 text-base font-semibold tracking-normal text-foreground">{card.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-secondary">{card.description}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 6. Governance & Guardrails */}
       <section id="governance-and-guardrails" className="scroll-mt-24 pt-12 sm:pt-16">
         <SectionHeading label="Production controls" title="Design Trade-Offs &amp; Production Guardrails" />
         <ol className="divide-y divide-border border-y border-border">
@@ -242,7 +399,7 @@ export default function AgentFactoryPage() {
         </ol>
       </section>
 
-      {/* 5. Outcomes & Lessons */}
+      {/* 7. Outcomes & Lessons */}
       <section id="outcomes-and-lessons" className="scroll-mt-24 pt-12 sm:pt-16">
         <SectionHeading label="Proof & learnings" title="Measured Outcomes &amp; Engineering Takeaways" />
 
@@ -287,7 +444,7 @@ export default function AgentFactoryPage() {
         </div>
       </section>
 
-      {/* 6. Exploration Lab (In Design) */}
+      {/* 8. Exploration Lab (In Design) */}
       <section
         id="exploration-lab"
         className="mt-14 scroll-mt-24 rounded-xl border border-dashed border-border-strong bg-surface p-5 sm:mt-16 sm:p-8"
@@ -324,11 +481,12 @@ export default function AgentFactoryPage() {
               In Design
             </span>
             <h3 className="mt-3 text-base font-semibold tracking-normal text-foreground">
-              Automated Email Agent
+              Engineering Manager Agent
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-              Human-in-the-loop email triage and drafting workflow architecture focused on strict permission
-              boundaries, auditability, and fail-closed send controls.
+              An orchestrator agent that manages a pool of specialized worker agents operating like an
+              engineering team — triaging and coordinating tasks across the pool, monitoring execution, and
+              detecting and unblocking blockers.
             </p>
           </article>
         </div>
