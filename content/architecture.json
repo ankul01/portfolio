@@ -1,0 +1,297 @@
+{
+  "metadata": {
+    "title": "Architecture Decisions — Ankul Choudhry",
+    "description": "Production architecture decision records: Acko Embedded Insurance (~2K RPS, 60M+ txns/mo, 100+ partners, ~$35M), Self-Service Onboarding, AI Fraud Detection, Snapdeal Payments (~10K RPS, 3.5x lift), and Zero-Downtime Migration.",
+    "canonical": "/architecture-decisions/"
+  },
+  "header": {
+    "eyebrow": "Production architecture",
+    "headline": "Architecture Decisions",
+    "intro": "Production architecture decisions owned under real revenue, throughput, and regulatory constraints — structured around what was rejected, what was chosen, and what trade-offs were accepted."
+  },
+  "adrs": [
+    {
+      "id": "embedded-insurance",
+      "meta": "ADR-01 · Acko",
+      "statusLabel": "Shipped",
+      "title": "Shared Embedded Insurance Platform & Integration Framework",
+      "kpis": [
+        "100+ Partners",
+        "~$35M Revenue Line",
+        "~2K RPS",
+        "60M+ Txns/Mo",
+        "p99 <200 ms",
+        "99.9% Uptime"
+      ],
+      "context": "Rapid partner demand across lending, travel, electronics, and life under strict insurance regulatory compliance; each partner brought different payloads, auth models, and settlement expectations across 3 product-aligned teams (20 engineers).",
+      "optionsRejected": [
+        {
+          "option": "Custom per-partner forks/adapters",
+          "reason": "Fast for partner #1, but guaranteed linear engineering headcount growth, fragmented compliance audits, and unsustainable on-call load."
+        },
+        {
+          "option": "Big-bang rewrite before proving value",
+          "reason": "High commercial risk without validating real partner edge cases."
+        }
+      ],
+      "decisions": {
+        "summary": "Chose a shared, multi-tenant platform — aligned business and risk stakeholders, proved the abstraction with one anchor partner first, then standardized canonical APIs, authentication, and partner-specific configuration across all lines of business."
+      },
+      "outcome": [
+        "Standardized ",
+        { "bold": "100+ partners" },
+        " enabling a ",
+        { "bold": "~$35M revenue line" },
+        " at ",
+        { "bold": "~2K RPS" },
+        " and ",
+        { "bold": "60M+ transactions/month" },
+        "; reduced p99 latency from ",
+        { "bold": "~500 ms to <200 ms" },
+        " at ",
+        { "bold": "99.9% uptime" },
+        " and cut on-call tickets from ",
+        { "bold": "300+ to <40/month" },
+        " within a quarter with zero regulatory non-compliances."
+      ],
+      "tradeoffAccepted": "Higher upfront schema and governance discipline for early partners — mitigated by piloting with one partner and exposing clean extension hooks."
+    },
+    {
+      "id": "self-service-onboarding",
+      "meta": "ADR-02 · Acko",
+      "statusLabel": "Shipped",
+      "title": "Config-Driven Self-Service Partner Onboarding",
+      "kpis": [
+        "~1 Week → ~2 Hours",
+        "30+ Workflows",
+        "Zero Deployments"
+      ],
+      "context": "Engineering teams were bottlenecked releasing code for routine partner onboarding, pricing tweaks, and business-rule changes.",
+      "optionsRejected": [
+        {
+          "option": "Keeping business rules in code with faster CI/CD",
+          "reason": "Still kept engineers on the critical path for every partner launch and commercial pricing change."
+        },
+        {
+          "option": "Full no-code general-purpose workflow engine",
+          "reason": "Over-engineered for domain needs and harder to audit for regulatory correctness."
+        }
+      ],
+      "decisions": {
+        "summary": "Extracted partner workflows, pricing matrices, and business rules into versioned, validated configuration across 30+ workflows so product and ops teams could onboard partners without engineering deployments.",
+        "diagram": {
+          "type": "self-service-onboarding",
+          "caption": "Config-driven onboarding flow · zero code deployments",
+          "steps": [
+            {
+              "sublabel": "Input",
+              "label": "Partner Config & Pricing Rules (Versioned)"
+            },
+            {
+              "sublabel": "Gates",
+              "label": "Validation & Compliance Gates"
+            },
+            {
+              "sublabel": "Runtime",
+              "label": "Shared Runtime Engine (30+ Workflows)"
+            },
+            {
+              "sublabel": "Outcome",
+              "label": "Live Partner Launch (~2 hrs, 0 Deploys)",
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "outcome": [
+        "Cut partner launch time from ",
+        { "bold": "~1 week to ~2 hours" },
+        " without code deployments across ",
+        { "bold": "30+ workflows" },
+        ", freeing 20 engineers to focus on platform reliability and new product lines."
+      ],
+      "tradeoffAccepted": "Configuration mistakes can impact live issuance — mitigated via strict schema validation, dry-run checks, and versioned rollback."
+    },
+    {
+      "id": "ai-fraud-detection",
+      "meta": "ADR-03 · Acko",
+      "statusLabel": "Shipped",
+      "title": "Provider-Swappable AI Fraud-Detection Platform",
+      "kpis": [
+        "Build vs. Buy",
+        "Swappable AI Providers",
+        "2 Product Lines"
+      ],
+      "context": "Needed AI-powered fraud detection across embedded insurance flows without locking core issuance pipelines to a single external vendor or stalling delivery on multi-quarter in-house ML training.",
+      "optionsRejected": [
+        {
+          "option": "Building custom in-house ML models from scratch immediately",
+          "reason": "Slow time-to-value and high ongoing model-ops burden before proving domain ROI."
+        },
+        {
+          "option": "Direct point-to-point integration with one third-party AI vendor",
+          "reason": "Created vendor lock-in, brittle partner-specific hacks, and blast radius if vendor latency spiked."
+        }
+      ],
+      "decisions": {
+        "summary": "Integrated a third-party AI vendor behind a reusable internal fraud-detection framework featuring a provider-swappable adapter interface, partner-specific risk thresholds/configuration, and clean timeout/fallback isolation."
+      },
+      "outcome": [
+        "Shipped production AI fraud detection quickly and reused the exact same framework across ",
+        { "bold": "2 product lines" },
+        " with zero vendor coupling in core business services."
+      ],
+      "tradeoffAccepted": "Slight abstraction overhead for the first integration — paid back immediately on the second product line and preserved leverage to swap AI providers."
+    },
+    {
+      "id": "payments-checkout",
+      "meta": "ADR-04 · Snapdeal",
+      "statusLabel": "Shipped",
+      "title": "Payments Routing, Failover & Checkout Decoupling",
+      "kpis": [
+        "~10K RPS",
+        "3.5x Prepaid Lift",
+        "+~2% UPI Lift",
+        "3 Teams / 12+ Eng"
+      ],
+      "context": "Led 3 teams (12+ engineers) owning checkout, payments, order management, and returns/refunds at Snapdeal during peak flash sales (~10K RPS), where tightly coupled storefront releases and static gateway routing directly hurt conversion and availability.",
+      "optionsRejected": [
+        {
+          "option": "Static gateway configuration with manual ops switching",
+          "reason": "Too slow during live gateway degradation, causing cascading checkout failures."
+        },
+        {
+          "option": "Keeping checkout inside the monolithic storefront",
+          "reason": "Every storefront UI push risked breaking the purchase path during peak sales."
+        }
+      ],
+      "decisions": {
+        "steps": [
+          {
+            "number": "01",
+            "title": "Dynamic Multi-Gateway Routing & Auto-Failover",
+            "body": "Routed traffic by live gateway health and success rates with circuit breakers, strict idempotency keys, and automated reconciliation to prevent double-charging during switchover."
+          },
+          {
+            "number": "02",
+            "title": "Checkout-Storefront Decoupling",
+            "body": [
+              "Separated checkout into an independently deployable service to isolate flash-sale traffic spikes and allow independent releases, creating a clean runway for ",
+              { "bold": "UPI collect/intent" },
+              " flows and a ",
+              { "bold": "closed refund wallet" },
+              " for near-instant COD refunds and campaign credits."
+            ]
+          },
+          {
+            "number": "03",
+            "title": "Security Foundation",
+            "body": [
+              "Built a ",
+              { "bold": "PCI-compliant vault" },
+              " for payment-gateway keys and enforced strict application security across payment workflows (owned as Lead SWE prior to EM scope)."
+            ]
+          }
+        ],
+        "diagram": {
+          "type": "payments-routing",
+          "caption": "Checkout decoupling & dynamic gateway failover",
+          "steps": [
+            {
+              "sublabel": "Edge",
+              "label": "Decoupled Checkout (~10K RPS)"
+            },
+            {
+              "sublabel": "Control",
+              "label": "Smart Router + Health/Success Monitor"
+            },
+            {
+              "sublabel": "Execution",
+              "label": "Multi-Path Routing",
+              "lanes": [
+                "Primary Gateway",
+                "Auto-Failover Gateway",
+                "UPI / Closed Wallet"
+              ]
+            },
+            {
+              "sublabel": "Invariant",
+              "label": "Idempotency & Reconciliation Ledger",
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "outcome": [
+        "Lifted prepaid conversion ",
+        { "bold": "3.5x" },
+        " via dynamic failover, added a further ",
+        { "bold": "+~2% prepaid lift" },
+        " from UPI collect/intent flows, eliminated cross-team release bottlenecks, and prevented double-charging across peak events."
+      ],
+      "tradeoffAccepted": "Added operational complexity in distributed reconciliation and multi-gateway contract testing — mitigated via automated reconciliation jobs and strict idempotency invariants."
+    },
+    {
+      "id": "zero-downtime-migration",
+      "meta": "ADR-05 · Acko",
+      "statusLabel": "Shipped",
+      "title": "Zero-Downtime Core Platform Migration",
+      "kpis": [
+        "0 Downtime",
+        "99.9% Uptime",
+        "p99 ~500 ms → <200 ms",
+        "On-Call 300+ → <40/Mo"
+      ],
+      "context": "Legacy issuance and claims systems needed consolidation onto a unified core platform without interrupting high-throughput partner traffic or risking data divergence.",
+      "optionsRejected": [
+        {
+          "option": "Maintenance-window cutover (\"big-bang switch\")",
+          "reason": "Unacceptable SLA breach for 24/7 embedded partners and high rollback risk."
+        }
+      ],
+      "decisions": {
+        "summary": "Executed an incremental strangler/shadow migration with dual-run parity verification, cohort-by-cohort partner traffic shifting, and tested instant rollback switches — personally staying close to architecture and rollback reviews.",
+        "diagram": {
+          "type": "zero-downtime-migration",
+          "caption": "Strangler & shadow-parity cutover flow",
+          "steps": [
+            {
+              "sublabel": "Ingress",
+              "label": "Live Partner Traffic"
+            },
+            {
+              "sublabel": "Control",
+              "label": "Traffic Router / Cohort Switch"
+            },
+            {
+              "sublabel": "Dual-Run",
+              "label": "Incremental Migration",
+              "lanes": [
+                "Legacy Core (Fallback)",
+                "Shadow Parity Diff",
+                "Unified Core Platform"
+              ]
+            },
+            {
+              "sublabel": "Outcome",
+              "label": "100% Cutover (Zero Downtime)",
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "outcome": [
+        "Completed migration with ",
+        { "bold": "zero downtime" },
+        " including the highest-traffic partner, sustaining ",
+        { "bold": "99.9% uptime" },
+        ", ",
+        { "bold": "<200 ms p99 latency" },
+        ", and ",
+        { "bold": "<40 monthly on-call alerts" },
+        " on a unified platform ready for new product lines."
+      ],
+      "tradeoffAccepted": "Temporary dual-maintenance and parity-checking overhead during migration — bounded by strict cohort exit criteria."
+    }
+  ]
+}

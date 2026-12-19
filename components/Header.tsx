@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
-import { headerNavItems } from '@/config/navigation';
+import { getSiteContent } from '@/lib/content';
+
+const site = getSiteContent();
 
 const buttonOutline =
   'inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium whitespace-nowrap text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-surface';
@@ -28,12 +30,12 @@ export default function Header() {
           onClick={() => setMobileMenuOpen(false)}
           className="shrink-0 text-[0.9375rem] font-semibold tracking-tight text-foreground"
         >
-          Ankul Choudhry
+          {site.brandName}
         </Link>
 
         {/* Desktop Navigation */}
         <nav aria-label="Primary" className="hidden items-center gap-1 min-[900px]:flex">
-          {headerNavItems.map((item) => {
+          {site.navItems.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
@@ -51,13 +53,13 @@ export default function Header() {
             );
           })}
           <a
-            href="/Ankul_Choudhry_Resume.pdf"
+            href={site.resume.path}
             target="_blank"
             rel="noopener noreferrer"
             className={`${buttonOutline} ml-3 h-9 px-3.5`}
           >
             <FileText aria-hidden className="size-4 text-muted-foreground" />
-            Resume
+            {site.resume.headerLabel}
           </a>
         </nav>
 
@@ -88,7 +90,7 @@ export default function Header() {
       >
         <nav aria-label="Mobile" className="min-h-0">
           <div className="flex flex-col px-5 py-3 sm:px-8">
-            {headerNavItems.map((item) => {
+            {site.navItems.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
@@ -107,14 +109,14 @@ export default function Header() {
               );
             })}
             <a
-              href="/Ankul_Choudhry_Resume.pdf"
+              href={site.resume.path}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
               className={`${buttonOutline} mt-3 mb-2 w-full`}
             >
               <FileText aria-hidden className="size-4 text-muted-foreground" />
-              Resume
+              {site.resume.headerLabel}
             </a>
           </div>
         </nav>

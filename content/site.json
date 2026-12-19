@@ -1,0 +1,37 @@
+{
+  "metadataBase": "https://portfolio.ankul.co.in",
+  "siteName": "Ankul Choudhry — Portfolio",
+  "title": "Ankul Choudhry — Senior Engineering Manager | Payments, Insurtech & AI Platforms",
+  "description": "15 years building high-scale platforms and engineering orgs (6+ yrs EM) across payments, embedded insurance, and AI-agent workflows.",
+  "ogImage": {
+    "url": "/og-image.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Ankul Choudhry — Senior Engineering Manager"
+  },
+  "brandName": "Ankul Choudhry",
+  "resume": {
+    "path": "/Ankul_Choudhry_Resume.pdf",
+    "headerLabel": "Resume",
+    "heroCtaLabel": "Download Resume (PDF)",
+    "footerLabel": "Resume PDF"
+  },
+  "contact": {
+    "email": "ankulnitt@gmail.com",
+    "copyEmailLabel": "Copy Email · ankulnitt@gmail.com",
+    "linkedinUrl": "https://www.linkedin.com/in/ankul-choudhry",
+    "linkedinLabel": "LinkedIn",
+    "githubUrl": "https://github.com/ankul01",
+    "githubLabel": "GitHub"
+  },
+  "navItems": [
+    { "title": "Overview", "href": "/" },
+    { "title": "Experience", "href": "/about" },
+    { "title": "Architecture", "href": "/architecture-decisions" },
+    { "title": "Leadership", "href": "/leadership-principles" },
+    { "title": "Agent Factory", "href": "/projects/agent-factory" }
+  ],
+  "footer": {
+    "availabilityText": "Open to EM / Senior EM roles in payments, insurtech, and AI-agent platforms — Bengaluru or remote."
+  }
+}

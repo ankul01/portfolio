@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "title": "Ankul Choudhry — Senior Engineering Manager | Payments, Insurtech & AI Platforms",
+    "description": "15 years in software engineering, 6+ years leading engineering teams—scaling payments, embedded insurance, and AI-assisted delivery.",
+    "canonical": "/"
+  },
+  "hero": {
+    "eyebrowBadge": "Open to EM / Senior EM Roles · Bengaluru or Remote",
+    "headline": "Ankul Choudhry",
+    "subtitle": "Senior Engineering Manager · Distributed Systems, Payments & Insurtech · AI-Assisted Engineering",
+    "bio": "I scale regulated, revenue-critical platforms and multi-team engineering orgs—turning fragile custom integrations into self-serve systems with disciplined AI-assisted delivery.",
+    "experienceLine": "15 years in software engineering · 6+ years in engineering management · up to 3 product-aligned teams (20 engineers)."
+  },
+  "impactMetrics": [
+    {
+      "figure": "3 Teams / 20 Eng",
+      "caption": "Scaled embedded insurance platforms at Acko"
+    },
+    {
+      "figure": "~$35M Revenue",
+      "caption": "100+ partners; onboarding cut ~1 wk → ~2 hrs"
+    },
+    {
+      "figure": "~10K RPS · 3.5x",
+      "caption": "Payment routing & failover lift at Snapdeal"
+    },
+    {
+      "figure": "~30% Faster",
+      "caption": "AI-assisted delivery with human & test gates"
+    }
+  ],
+  "flagshipProof": {
+    "eyebrow": "Flagship proof",
+    "heading": "Three systems, shipped and measured",
+    "cards": [
+      {
+        "title": "Acko — Shared Embedded Insurance Platform",
+        "statusLabel": "Shipped",
+        "meta": "Embedded Insurance · ~2K RPS",
+        "summary": "Replaced one-off partner integrations with a configurable shared platform across 30+ workflows (60M+ txns/month), cutting p99 latency from ~500 ms to <200 ms at 99.9% uptime and on-call alerts from 300+ to <40/month, alongside a provider-swappable AI fraud platform.",
+        "href": "/architecture-decisions#embedded-insurance",
+        "cta": "Read architecture deep dive",
+        "external": false
+      },
+      {
+        "title": "Snapdeal — Checkout & Payments Routing",
+        "statusLabel": "Shipped",
+        "meta": "3 Teams / 12+ Eng · Payments",
+        "summary": "Decoupled checkout from the storefront and built dynamic gateway success-rate failover with idempotency and reconciliation—adding +~2% prepaid lift via UPI collect/intent, a closed refund wallet, and a PCI-compliant gateway key vault.",
+        "href": "/architecture-decisions#payments-checkout",
+        "cta": "Read payments deep dive",
+        "external": false
+      },
+      {
+        "title": "Agent Factory — Multi-Agent SDLC Pipeline",
+        "statusLabel": "Shipped · Open Source",
+        "meta": "v1.0+",
+        "summary": "Built a governed Python + GitHub Actions SDLC pipeline (plan → human approval → code → AI review) delivering ~40 tasks and ~275 PRs across a $0 Tier 1 CI runner and a Tier 2 control plane.",
+        "href": "/projects/agent-factory",
+        "cta": "Read system deep dive",
+        "external": false
+      }
+    ]
+  },
+  "leadershipBridge": {
+    "eyebrow": "How I operate teams",
+    "heading": "Leadership principles",
+    "ctaLabel": "Read leadership principles",
+    "ctaHref": "/leadership-principles",
+    "pillars": [
+      {
+        "title": "Technical Judgment",
+        "detail": "Stay close to architecture trade-offs and rollback plans while delegating day-to-day ownership to leads."
+      },
+      {
+        "title": "Predictable Delivery",
+        "detail": "Replace firefighting with RFC reviews, automated test gates, and clear SLO ownership."
+      },
+      {
+        "title": "AI With Guardrails",
+        "detail": "Adopt AI-assisted workflows for velocity without relaxing human review or production reliability."
+      }
+    ]
+  },
+  "careerSnapshot": {
+    "eyebrow": "Career snapshot",
+    "ctaDesktop": "Full experience & scope",
+    "ctaMobile": "Full experience",
+    "ctaHref": "/about",
+    "stops": [
+      { "company": "Acko", "period": "Dec 2022 – Jun 2026" },
+      { "company": "Snapdeal", "period": "Jan 2018 – Nov 2022" },
+      { "company": "Nagarro", "period": "Aug 2011 – Dec 2017" }
+    ]
+  }
+}

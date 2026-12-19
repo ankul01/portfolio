@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "title": "Agent Factory — Governed Multi-Agent SDLC Pipeline | Ankul Choudhry",
+    "description": "Open-source Python + GitHub Actions multi-agent SDLC pipeline with fail-closed human approval gates, Tier 1 ($0 CI) + Tier 2 control plane: ~40 tasks and ~275 PRs shipped.",
+    "canonical": "/projects/agent-factory/"
+  },
+  "header": {
+    "eyebrow": "Open-source AI systems",
+    "statusBadge": "Shipped · Open Source · v1.0+",
+    "headline": "Agent Factory — Governed Multi-Agent SDLC Pipeline",
+    "intro": "Most coding-agent demos optimize for raw code-generation speed and break on production governance. Agent Factory applies real engineering org controls — spec review, fail-closed human approval gates, protected paths, and automated PR review — to multi-agent software delivery."
+  },
+  "overview": {
+    "id": "overview",
+    "repoLabel": "View Repository on GitHub",
+    "repoUrl": "https://github.com/ankul01/agent-factory",
+    "stats": [
+      "~40 Tasks Delivered",
+      "~275 PRs Shipped",
+      "Python + GitHub Actions",
+      "Tier 1 ($0 CI) + Tier 2 Control Plane"
+    ]
+  },
+  "pipelineArchitecture": {
+    "id": "pipeline-architecture",
+    "label": "How it works",
+    "title": "Pipeline Architecture & Visual Flow",
+    "introSegments": [
+      "Splitting ",
+      { "bold": "planning" },
+      " from ",
+      { "bold": "code execution" },
+      " behind an explicit human approval gate prevents runaway agent diffs, scope creep, and review fatigue."
+    ],
+    "stages": [
+      { "step": "01", "title": "Plan", "detail": "Draft scoped spec & plan", "gate": false },
+      { "step": "02", "title": "Revise", "detail": "Refine edge cases & files", "gate": false },
+      { "step": "03", "title": "Human Approval Gate", "detail": "Fail-closed sign-off", "gate": true },
+      { "step": "04", "title": "Code Generation", "detail": "Scoped diff & tests", "gate": false },
+      { "step": "05", "title": "AI PR Review & Guardrails", "detail": "CI, Gitleaks & lint", "gate": false },
+      { "step": "06", "title": "Fix & Merge", "detail": "Iterate & land cleanly", "gate": false }
+    ],
+    "caption": "Governed SDLC loop · fail-closed human approval before code generation"
+  },
+  "twoTierArchitecture": {
+    "id": "two-tier-architecture",
+    "label": "Architecture",
+    "title": "Two-Tier Architecture",
+    "tiers": [
+      {
+        "tierLabel": "Tier 1",
+        "badge": "$0 CI Runner",
+        "title": "$0 GitHub Actions Mode (Zero-Infrastructure Runner)",
+        "bullets": [
+          [
+            "Reusable GitHub Actions workflows + automated ",
+            { "code": "install.sh" },
+            " bootstrapper so any repository can adopt the pipeline with zero hosted server cost."
+          ],
+          "Supports multi-model stage routing (decoupling model providers from workflow logic) alongside branch protection, Gitleaks secret scanning, and protected-path guardrails."
+        ]
+      },
+      {
+        "tierLabel": "Tier 2",
+        "badge": "Orchestration UI",
+        "title": "Control Plane Dashboard (Full-Stack Orchestration)",
+        "bullets": [
+          [
+            "Built with ",
+            { "bold": "Next.js, Drizzle ORM, Neon Postgres, and Vercel" },
+            " to manage requirements, track stage state, surface human approval workflows, and coordinate runs across repositories."
+          ]
+        ]
+      }
+    ],
+    "tradeoff": {
+      "label": "Architectural Trade-off",
+      "segments": [
+        "Keeping Tier 1 completely self-contained and ",
+        { "code": "$0" },
+        "-runnable ensures repositories stay resilient with a clean fallback even when the Tier 2 control plane is offline or unnecessary for small repos."
+      ]
+    }
+  },
+  "governanceAndGuardrails": {
+    "id": "governance-and-guardrails",
+    "label": "Production controls",
+    "title": "Design Trade-Offs & Production Guardrails",
+    "items": [
+      {
+        "number": "01",
+        "title": "Fail-Closed Human Gates",
+        "detail": "Agents cannot jump from requirement to code without explicit human sign-off on the implementation plan."
+      },
+      {
+        "number": "02",
+        "title": "Protected Paths & Secret Auditing",
+        "detail": "Critical workflow files, branch rules, and secrets are guarded (including automated secret scanning with Gitleaks) so autonomous coding PRs cannot weaken their own guardrails."
+      },
+      {
+        "number": "03",
+        "title": "Model Decoupling",
+        "detail": "Separating workflow orchestration from specific LLM backends prevents vendor lock-in as models evolve."
+      }
+    ]
+  },
+  "outcomesAndLessons": {
+    "id": "outcomes-and-lessons",
+    "label": "Proof & learnings",
+    "title": "Measured Outcomes & Engineering Takeaways",
+    "summarySegments": [
+      "Delivered ",
+      { "bold": "~40 tasks" },
+      " and ",
+      { "bold": "~275 PRs" },
+      ", dogfooded end-to-end across real Python/FastAPI, Spring Boot, and Next.js repositories — including running Agent Factory's own release iterations through the pipeline."
+    ],
+    "lessonsHeading": "3 Candid Lessons Learned on Agent Reliability",
+    "lessons": [
+      {
+        "lead": "Spec quality dominates model quality:",
+        "detail": "Ambiguous requirements multiply downstream review churn far more than model differences."
+      },
+      {
+        "lead": "Bounded diffs beat giant autonomous PRs:",
+        "detail": "Scoped tasks with strict test/lint gates yield dramatically higher merge rates than open-ended prompts."
+      },
+      {
+        "lead": "Governance must live in CI, not prompts:",
+        "detail": "Prompt instructions drift; enforceable repository rules, protected paths, and automated PR checks do not."
+      }
+    ]
+  },
+  "explorationLab": {
+    "id": "exploration-lab",
+    "title": "Exploration Lab",
+    "statusBadge": "In Design",
+    "subtitle": "Architecture & design-phase explorations — not yet shipped.",
+    "cards": [
+      {
+        "statusBadge": "In Design",
+        "title": "Offline Mobile Voice Assistant",
+        "detail": "Privacy-first, offline-capable cross-app mobile voice assistant architecture exploring local automatic speech recognition and translation models with zero cloud audio dependency."
+      },
+      {
+        "statusBadge": "In Design",
+        "title": "Automated Email Agent",
+        "detail": "Human-in-the-loop email triage and drafting workflow architecture focused on strict permission boundaries, auditability, and fail-closed send controls."
+      }
+    ]
+  }
+}

@@ -1,14 +1,8 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Fragment } from 'react';
+import type { FlowStep } from '@/lib/content';
 
-interface FlowStep {
-  label: string;
-  sublabel?: string;
-  highlight?: boolean;
-  lanes?: string[];
-}
-
-function FlowDiagram({
+export function FlowDiagram({
   caption,
   steps,
 }: {

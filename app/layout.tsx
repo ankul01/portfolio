@@ -3,6 +3,9 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { getSiteContent } from "@/lib/content";
+
+const site = getSiteContent();
 
 const inter = localFont({
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -19,31 +22,28 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://portfolio.ankul.co.in'),
-  title: 'Ankul Choudhry — Senior Engineering Manager | Payments, Insurtech & AI Platforms',
-  description:
-    '15 years building high-scale platforms and engineering orgs (6+ yrs EM) across payments, embedded insurance, and AI-agent workflows.',
+  metadataBase: new URL(site.metadataBase),
+  title: site.title,
+  description: site.description,
   openGraph: {
     type: 'website',
-    siteName: 'Ankul Choudhry — Portfolio',
-    title: 'Ankul Choudhry — Senior Engineering Manager | Payments, Insurtech & AI Platforms',
-    description:
-      '15 years building high-scale platforms and engineering orgs (6+ yrs EM) across payments, embedded insurance, and AI-agent workflows.',
+    siteName: site.siteName,
+    title: site.title,
+    description: site.description,
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Ankul Choudhry — Senior Engineering Manager',
+        url: site.ogImage.url,
+        width: site.ogImage.width,
+        height: site.ogImage.height,
+        alt: site.ogImage.alt,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ankul Choudhry — Senior Engineering Manager | Payments, Insurtech & AI Platforms',
-    description:
-      '15 years building high-scale platforms and engineering orgs (6+ yrs EM) across payments, embedded insurance, and AI-agent workflows.',
-    images: ['/og-image.png'],
+    title: site.title,
+    description: site.description,
+    images: [site.ogImage.url],
   },
 };
 

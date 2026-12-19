@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "title": "Leadership Principles — Ankul Choudhry",
+    "description": "Operating principles shaped across 15 years in software engineering and 6+ years leading teams in regulated payments and insurtech: staying technical, predictability, AI with guardrails, team charters, and outcome ownership.",
+    "canonical": "/leadership-principles/"
+  },
+  "header": {
+    "eyebrow": "How I lead",
+    "headline": "Five principles I manage by",
+    "intro": "Operating principles shaped across 15 years in software engineering and 6+ years leading teams in regulated payments and insurtech — not abstract slogans, but repeatable mechanisms."
+  },
+  "principles": [
+    {
+      "id": "stay-technical",
+      "number": "01",
+      "title": "Stay Technical — Without Micromanaging",
+      "thesis": "Staying close to engineering shouldn't mean bottlenecking or overriding senior engineers.",
+      "paragraphs": [
+        "Technical depth is the foundation of sound organizational judgment — skipping design reviews or trusting only status summaries leads to bad staffing, architecture, and risk decisions.",
+        [
+          { "bold": "Where I engage vs. what I delegate:" },
+          " I stay directly involved in high-blast-radius architecture trade-offs, failure modes, and rollback plans (such as reviewing shadow-migration parity and rollback switches during Acko's zero-downtime migration of our highest-traffic partner, or owning payment security invariants at Snapdeal). I explicitly ",
+          { "bold": "delegate day-to-day implementation, local component design, and sprint execution" },
+          " to senior engineers and technical leads."
+        ]
+      ],
+      "operatingRule": "Stay close to irreversible decisions and failure modes; get out of the way on reversible execution."
+    },
+    {
+      "id": "build-for-predictability",
+      "number": "02",
+      "title": "Build for Predictability — Systems Beat Heroics",
+      "thesis": "Late-night incident saves and crunch sprints are symptoms of missing engineering leverage, not evidence of a strong team.",
+      "bullets": [
+        [
+          "At Acko, replaced reactive partner firefighting with structural fixes: cut p99 latency from ",
+          { "bold": "~500 ms to <200 ms" },
+          " at ",
+          { "bold": "99.9% uptime" },
+          " (",
+          { "code": "~2K RPS" },
+          ", ",
+          { "code": "60M+ transactions/month" },
+          ") and reduced on-call load from ",
+          { "bold": "300+ to <40 tickets/month" },
+          " within a quarter — and sustained it."
+        ],
+        [
+          "Eliminated engineering release bottlenecks by moving pricing and business rules into validated configuration across ",
+          { "bold": "30+ workflows" },
+          ", cutting partner launch time from ",
+          { "bold": "~1 week to ~2 hours" },
+          " without deployments."
+        ],
+        "Enforced lightweight RFC/design reviews, automated testing gates, and data-driven retrospectives so high-stakes launches shipped at a sustainable pace."
+      ],
+      "operatingRule": "Invest in operational stability and self-serve architecture first; predictable velocity follows."
+    },
+    {
+      "id": "invest-in-the-craft",
+      "number": "03",
+      "title": "Invest in the Craft — AI Velocity With Non-Negotiable Guardrails",
+      "thesis": "Adopting modern engineering practices — including AI-assisted development — requires structured change management, not top-down mandates or relaxed quality bars.",
+      "stepIntro": "At Acko, moved a 20-engineer group running regulated insurance platforms from uneven experimentation to consistent AI-assisted delivery in three deliberate steps:",
+      "steps": [
+        {
+          "number": "01",
+          "text": "Started with high-leverage, low-risk surfaces (test generation, boilerplate scaffolding, repetitive integration work)."
+        },
+        {
+          "number": "02",
+          "text": "Paired early adopters with skeptical senior engineers to build shared, codebase-grounded prompting and review norms."
+        },
+        {
+          "number": "03",
+          "text": [
+            "Kept one bar non-negotiable: ",
+            { "bold": "human design reviews, human code reviews, and automated testing gates" },
+            " remained mandatory for production."
+          ]
+        }
+      ],
+      "paragraphsAfterSteps": [
+        [
+          { "bold": "Outcome:" },
+          " Cut delivery cycle time by ",
+          { "bold": "~30%" },
+          " across the engineering group while sustaining ",
+          { "bold": "99.9% uptime" },
+          ", ",
+          { "bold": "<200 ms p99 latency" },
+          ", and ",
+          { "bold": "<40 monthly on-call tickets" },
+          "."
+        ],
+        [
+          { "bold": "Continued practice:" },
+          " Carried that same guardrail-first philosophy into open source by building ",
+          { "link": "Agent Factory", "href": "https://github.com/ankul01/agent-factory", "external": true },
+          " (v1.0+), a Python + GitHub Actions multi-agent SDLC pipeline (",
+          { "code": "plan → human approval → code → AI review" },
+          ") with ",
+          { "code": "~40 tasks" },
+          " and ",
+          { "code": "~275 PRs" },
+          " delivered. ",
+          { "link": "Read deep dive →", "href": "/projects/agent-factory", "external": false }
+        ]
+      ],
+      "operatingRule": "Speed without review and test gates creates rework; pair new tools with fail-closed quality bars."
+    },
+    {
+      "id": "teams-compound",
+      "number": "04",
+      "title": "Teams Compound — Scale Through Charters & Lead Coaching",
+      "thesis": "Growing past a single squad into a multi-team org without becoming a single point of failure requires clear domain charters and deliberate lead development.",
+      "bullets": [
+        [
+          "At Acko, scaled engineering capability from ",
+          { "bold": "1 team (8 engineers) to 3 product-aligned teams (20 engineers)" },
+          " across backend and UI; earlier led ",
+          { "bold": "3 teams (12+ engineers)" },
+          " at Snapdeal across checkout, payments, OMS, and refunds."
+        ],
+        [
+          { "bold": "Hiring bar:" },
+          " Attracted strong Bengaluru engineers by pitching genuine platform ownership and evaluating candidates on real architecture trade-offs and operational debugging rather than textbook drills."
+        ],
+        [
+          { "bold": "Org design & coaching:" },
+          " Organized around vertical, product-aligned charters so teams owned outcomes end to end, and intentionally coached senior engineers into technical-lead ownership so architecture and delivery scaled beyond one manager."
+        ]
+      ],
+      "operatingRule": "Structure teams around clear domain boundaries and grow technical leads so ownership compounds across squads."
+    },
+    {
+      "id": "own-the-outcome",
+      "number": "05",
+      "title": "Own the Outcome — Align Architecture With Commercial Reality",
+      "thesis": "Engineering leadership owns business impact, stakeholder trust, and operational follow-through — not just closed tickets.",
+      "bullets": [
+        [
+          "At Acko, pushed back on repeated custom partner integrations, aligned Product, Business, and Risk stakeholders on a shared platform bet, proved it with one anchor partner first, and scaled it across ",
+          { "bold": "100+ partners" },
+          " to enable a ",
+          { "bold": "~$35M revenue line" },
+          "."
+        ],
+        [
+          "Partnered with Product, Business, and engineering leadership on quarterly roadmaps, commercial commitments, dependency sequencing, and scope trade-offs across all 3 teams — and adopted a reusable, provider-swappable ",
+          { "bold": "AI fraud-detection framework" },
+          " across 2 product lines to balance speed to market with vendor leverage."
+        ],
+        [
+          "At Snapdeal, owned end-to-end purchase-path integrity at ",
+          { "bold": "~10K RPS" },
+          ", pairing idempotency and reconciliation with dynamic failover to lift prepaid conversion ",
+          { "bold": "3.5x" },
+          "."
+        ]
+      ],
+      "operatingRule": "Own the commercial trade-off, the failure mode, and the escalation — not just the engineering slice."
+    }
+  ],
+  "operatingCadence": {
+    "id": "operating-cadence",
+    "eyebrow": "First 90 days",
+    "title": "My Operating Cadence",
+    "intro": "The concrete weekly and quarterly mechanisms I establish to keep architecture sharp, operations calm, and delivery aligned with business priorities.",
+    "items": [
+      {
+        "title": "RFC & Architecture Reviews",
+        "detail": "Lightweight written design docs focused on constraints, rejected options, failure modes, and rollback plans before heavy buildout."
+      },
+      {
+        "title": "Weekly Operational & SLO Reviews",
+        "detail": "Track p99 latency, error budgets, and on-call ticket trends to eliminate chronic toil before it compounds into outages."
+      },
+      {
+        "title": "Structured 1:1s & Lead Coaching",
+        "detail": "Clear expectations, candid feedback, and deliberate delegation pathways that grow senior ICs into strong technical leads."
+      },
+      {
+        "title": "Quarterly Roadmap & Trade-Off Alignment",
+        "detail": "Transparent sequencing of platform reliability, commercial commitments, and cross-team dependencies with Product and Business."
+      }
+    ]
+  }
+}
