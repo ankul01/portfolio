@@ -3,15 +3,16 @@
 import { Check, Copy, Mail } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-const EMAIL = 'ankulnitt@gmail.com';
 const buttonOutline =
   'inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium whitespace-nowrap text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-surface';
 
 /** One-click copy of the email address, joined to a mailto link. */
 export function CopyEmailButton({
+  email,
   className = '',
   label = 'Copy Email',
 }: {
+  email: string;
   className?: string;
   label?: string;
 }) {
@@ -25,7 +26,7 @@ export function CopyEmailButton({
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(email);
       setCopied(true);
     } catch {
       // Fallback: mailto link beside button remains usable
@@ -47,9 +48,9 @@ export function CopyEmailButton({
         <span aria-live="polite">{copied ? 'Copied' : label}</span>
       </button>
       <a
-        href={`mailto:${EMAIL}`}
-        aria-label={`Send an email to ${EMAIL}`}
-        title={EMAIL}
+        href={`mailto:${email}`}
+        aria-label={`Send an email to ${email}`}
+        title={email}
         className={`${buttonOutline} rounded-l-none px-3`}
       >
         <Mail aria-hidden className="size-4 text-muted-foreground" />

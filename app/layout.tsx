@@ -60,7 +60,11 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
       >
-        <Header />
+        <Header
+          brandName={site.brandName}
+          navItems={site.navItems}
+          resume={{ path: site.resume.path, label: site.resume.headerLabel }}
+        />
         {children}
       </body>
     </html>

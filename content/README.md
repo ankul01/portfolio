@@ -20,3 +20,5 @@ Committing any edit to `main` automatically runs CI validation (`npm run build`)
 | `/leadership-principles` | Page intro, 5 numbered principles (`01`–`05`), operating rules, 4 Operating Cadence cards | [`./leadership.json`](./leadership.json) |
 | `/projects/agent-factory` | Hero badge/intro, repo stats, pipeline stages, Tier 1 vs. Tier 2 cards, guardrails, outcomes/lessons, Exploration Lab (`In Design`) | [`./agent-factory.json`](./agent-factory.json) |
 | Global (all routes) | Site title/description, OG image, brand name, resume PDF path, email/LinkedIn/GitHub links, header nav labels, footer availability copy | [`./site.json`](./site.json) |
+
+> **Notes:** Do not rename section `id` fields in JSON without updating the matching anchor in [`../config/navigation.ts`](../config/navigation.ts). [`./site.json`](./site.json) drives the header, footer, resume link, and copy-email button site-wide.

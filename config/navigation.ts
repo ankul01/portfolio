@@ -3,19 +3,6 @@ export interface NavItem {
   href: string;
 }
 
-export interface HeaderNavItem {
-  title: string;
-  href: string;
-}
-
-export const headerNavItems: HeaderNavItem[] = [
-  { title: 'Overview', href: '/' },
-  { title: 'Experience', href: '/about' },
-  { title: 'Architecture', href: '/architecture-decisions' },
-  { title: 'Leadership', href: '/leadership-principles' },
-  { title: 'Agent Factory', href: '/projects/agent-factory' },
-];
-
 export const sidebarConfig: Record<string, NavItem[]> = {
   '/about': [
     { title: 'Background', href: '#background' },

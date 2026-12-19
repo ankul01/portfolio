@@ -81,7 +81,7 @@ export default function AboutPage() {
               <span
                 aria-hidden
                 className={`absolute top-2 -left-[25px] size-[9px] rounded-full border-2 border-background ring-1 sm:-left-[37px] ${
-                  company.isCurrent ? 'bg-primary ring-primary' : 'bg-border-strong ring-border-strong'
+                  company.highlight ? 'bg-primary ring-primary' : 'bg-border-strong ring-border-strong'
                 }`}
               />
               <article className="card-surface overflow-hidden">
@@ -247,7 +247,7 @@ export default function AboutPage() {
               <FileText aria-hidden className="size-4" />
               {site.resume.heroCtaLabel}
             </a>
-            <CopyEmailButton />
+            <CopyEmailButton email={site.contact.email} />
             <a
               href={site.contact.linkedinUrl}
               target="_blank"

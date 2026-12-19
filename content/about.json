@@ -29,7 +29,7 @@
         "company": "Acko",
         "location": "Bengaluru",
         "period": "Dec 2022 – Jun 2026",
-        "isCurrent": true,
+        "highlight": true,
         "roles": [
           {
             "title": "Senior Engineering Manager",
@@ -117,7 +117,7 @@
         "company": "Snapdeal",
         "location": "Gurgaon",
         "period": "Jan 2018 – Nov 2022",
-        "isCurrent": false,
+        "highlight": false,
         "roles": [
           {
             "title": "Engineering Manager (EM1 → EM2)",
@@ -170,7 +170,7 @@
         "company": "Nagarro",
         "location": "Gurgaon",
         "period": "Aug 2011 – Dec 2017",
-        "isCurrent": false,
+        "highlight": false,
         "roles": [
           {
             "title": "Software Developer → Technical Lead",
@@ -223,7 +223,7 @@
         { "link": "Read deep dive →", "href": "/projects/agent-factory", "external": false }
       ],
       "inDesignBadge": "In Design",
-      "inDesignText": "Currently exploring (In Design): privacy-first offline mobile voice assistant and automated email agent — architecture/design phase only."
+      "inDesignText": "Currently exploring (In Design): privacy-first offline mobile voice assistant and engineering manager agent — architecture/design phase only."
     }
   },
   "leadershipImpact": {
@@ -265,7 +265,7 @@
       },
       {
         "title": "Invest in the Craft",
-        "detail": "I've been exploring AI-assisted development workflows, and we've seen measurable reduction in development cycle time. The tools are changing fast, and staying curious about them matters. I encourage my teams to experiment and adopt what works."
+        "detail": "At Acko, I scaled AI-assisted development workflows across regulated platforms for ~30% faster delivery while keeping human code reviews, design reviews, and automated test gates non-negotiable. Staying curious about the craft keeps engineering teams sharp."
       },
       {
         "title": "Teams Compound",

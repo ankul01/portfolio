@@ -55,7 +55,11 @@ export default function Home() {
             <Download aria-hidden className="size-4" />
             {site.resume.heroCtaLabel}
           </a>
-          <CopyEmailButton className="col-span-2" label={site.contact.copyEmailLabel} />
+          <CopyEmailButton
+            email={site.contact.email}
+            className="col-span-2"
+            label={site.contact.copyEmailLabel}
+          />
           <a
             href={site.contact.linkedinUrl}
             target="_blank"

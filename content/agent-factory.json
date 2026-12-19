@@ -144,8 +144,8 @@
       },
       {
         "statusBadge": "In Design",
-        "title": "Automated Email Agent",
-        "detail": "Human-in-the-loop email triage and drafting workflow architecture focused on strict permission boundaries, auditability, and fail-closed send controls."
+        "title": "Engineering Manager Agent",
+        "detail": "An orchestrator agent that manages a pool of specialized worker agents operating like an engineering team — triaging and coordinating tasks across the pool, monitoring execution, and detecting and unblocking blockers."
       }
     ]
   }

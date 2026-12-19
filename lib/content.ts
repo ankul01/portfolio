@@ -104,7 +104,7 @@ export interface AboutCompany {
   company: string;
   location: string;
   period: string;
-  isCurrent: boolean;
+  highlight: boolean;
   roles: AboutRole[];
 }
 
@@ -541,7 +541,7 @@ function validateAboutContent(raw: unknown): AboutContent {
           company: assertString(comp.company, file, `experience.companies[${ci}].company`),
           location: assertString(comp.location, file, `experience.companies[${ci}].location`),
           period: assertString(comp.period, file, `experience.companies[${ci}].period`),
-          isCurrent: assertBoolean(comp.isCurrent, file, `experience.companies[${ci}].isCurrent`),
+          highlight: assertBoolean(comp.highlight, file, `experience.companies[${ci}].highlight`),
           roles: assertArray(comp.roles, file, `experience.companies[${ci}].roles`).map((r, ri) => {
             const role = assertRecord(r, file, `experience.companies[${ci}].roles[${ri}]`);
             let scope: AboutRole['scope'];
