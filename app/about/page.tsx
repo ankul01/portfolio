@@ -430,8 +430,8 @@ export default function AboutPage() {
               In Design
             </span>
             <p className="text-sm text-muted-foreground italic">
-              Currently exploring (In Design): privacy-first offline mobile voice assistant and automated email
-              agent — architecture/design phase only.
+              Currently exploring (In Design): privacy-first offline mobile voice assistant and engineering
+              manager agent — architecture/design phase only.
             </p>
           </div>
         </div>
