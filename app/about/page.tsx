@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowUpRight, FileText } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { CopyEmailButton } from '@/components/CopyEmailButton';
@@ -414,7 +415,13 @@ export default function AboutPage() {
             Built an open-source <strong className="font-semibold text-foreground">Python + GitHub Actions</strong>{' '}
             multi-agent SDLC pipeline (<code className="metric text-[0.85em]">plan → human approval → code → AI review</code>)
             that has delivered <strong className="font-semibold text-foreground">~40 tasks and ~275 PRs</strong>{' '}
-            across a <code className="metric text-[0.85em]">$0</code> Tier 1 CI runner and a Tier 2 control plane.
+            across a <code className="metric text-[0.85em]">$0</code> Tier 1 CI runner and a Tier 2 control plane.{' '}
+            <Link
+              href="/projects/agent-factory"
+              className="font-medium text-link underline-offset-4 hover:underline"
+            >
+              Read deep dive →
+            </Link>
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-border pt-4">

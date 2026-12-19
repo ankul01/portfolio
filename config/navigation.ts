@@ -13,6 +13,7 @@ export const headerNavItems: HeaderNavItem[] = [
   { title: 'Experience', href: '/about' },
   { title: 'Architecture', href: '/architecture-decisions' },
   { title: 'Leadership', href: '/leadership-principles' },
+  { title: 'Agent Factory', href: '/projects/agent-factory' },
 ];
 
 export const sidebarConfig: Record<string, NavItem[]> = {
@@ -39,5 +40,13 @@ export const sidebarConfig: Record<string, NavItem[]> = {
     { title: 'AI Fraud Detection (Build vs Buy)', href: '#ai-fraud-detection' },
     { title: 'Snapdeal Payments & Checkout', href: '#payments-checkout' },
     { title: 'Zero-Downtime Migration', href: '#zero-downtime-migration' },
+  ],
+  '/projects/agent-factory': [
+    { title: 'Overview', href: '#overview' },
+    { title: 'Pipeline Architecture', href: '#pipeline-architecture' },
+    { title: 'Tier 1 vs. Tier 2', href: '#two-tier-architecture' },
+    { title: 'Governance & Guardrails', href: '#governance-and-guardrails' },
+    { title: 'Outcomes & Lessons', href: '#outcomes-and-lessons' },
+    { title: 'Exploration Lab (In Design)', href: '#exploration-lab' },
   ],
 };

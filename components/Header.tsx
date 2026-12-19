@@ -40,7 +40,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex h-16 items-center px-3 text-sm transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-px after:transition-colors ${
+                className={`relative flex h-16 items-center px-3 text-sm whitespace-nowrap transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-px after:transition-colors ${
                   active
                     ? 'font-medium text-foreground after:bg-primary'
                     : 'text-ink-secondary after:bg-transparent hover:text-foreground'

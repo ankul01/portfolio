@@ -67,9 +67,9 @@ const flagshipProofs = [
     meta: 'v1.0+',
     summary:
       'Built a governed Python + GitHub Actions SDLC pipeline (plan → human approval → code → AI review) delivering ~40 tasks and ~275 PRs across a $0 Tier 1 CI runner and a Tier 2 control plane.',
-    href: 'https://github.com/ankul01/agent-factory',
-    cta: 'View on GitHub',
-    external: true,
+    href: '/projects/agent-factory',
+    cta: 'Read system deep dive',
+    external: false,
   },
 ];
 

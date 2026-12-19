@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Layout from '@/components/Layout';
 
@@ -194,7 +195,13 @@ export default function LeadershipPrinciplesPage() {
               (v1.0+), a Python + GitHub Actions multi-agent SDLC pipeline (
               <code className="metric text-[0.85em]">plan → human approval → code → AI review</code>) with{' '}
               <code className="metric text-[0.85em]">~40 tasks</code> and{' '}
-              <code className="metric text-[0.85em]">~275 PRs</code> delivered.
+              <code className="metric text-[0.85em]">~275 PRs</code> delivered.{' '}
+              <Link
+                href="/projects/agent-factory"
+                className="font-medium text-link underline-offset-4 hover:underline"
+              >
+                Read deep dive →
+              </Link>
             </p>
           </div>
           <OperatingRule rule="Speed without review and test gates creates rework; pair new tools with fail-closed quality bars." />
