@@ -3,7 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { FileText, Menu, X } from 'lucide-react';
 import { headerNavItems } from '@/config/navigation';
+
+const buttonOutline =
+  'inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium whitespace-nowrap text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-surface';
 
 export default function Header() {
   const pathname = usePathname();
@@ -17,35 +21,42 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center">
-          <Link href="/" className="text-xl font-semibold text-gray-900">
-            Ankul Choudhry
-          </Link>
-        </div>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1080px] items-center justify-between gap-6 px-5 sm:px-8">
+        <Link
+          href="/"
+          onClick={() => setMobileMenuOpen(false)}
+          className="shrink-0 text-[0.9375rem] font-semibold tracking-tight text-foreground"
+        >
+          Ankul Choudhry
+        </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex md:items-center md:space-x-8">
-          {headerNavItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`text-sm font-medium transition-colors ${
-                isActive(item.href)
-                  ? 'text-gray-900 border-b-2 border-gray-900 pb-1'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              {item.title}
-            </Link>
-          ))}
+        <nav aria-label="Primary" className="hidden items-center gap-1 min-[900px]:flex">
+          {headerNavItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`relative flex h-16 items-center px-3 text-sm transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-px after:transition-colors ${
+                  active
+                    ? 'font-medium text-foreground after:bg-primary'
+                    : 'text-ink-secondary after:bg-transparent hover:text-foreground'
+                }`}
+              >
+                {item.title}
+              </Link>
+            );
+          })}
           <a
             href="/Ankul_Choudhry_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-900 hover:bg-gray-50 transition-colors"
+            className={`${buttonOutline} ml-3 h-9 px-3.5`}
           >
+            <FileText aria-hidden className="size-4 text-muted-foreground" />
             Resume
           </a>
         </nav>
@@ -53,53 +64,61 @@ export default function Header() {
         {/* Mobile Menu Button */}
         <button
           type="button"
-          className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="-mr-2 inline-flex size-10 items-center justify-center rounded-md text-foreground hover:bg-surface min-[900px]:hidden"
+          onClick={() => setMobileMenuOpen((v) => !v)}
           aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
         >
-          <span className="sr-only">Open main menu</span>
           {mobileMenuOpen ? (
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X aria-hidden className="size-5" />
           ) : (
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-            </svg>
+            <Menu aria-hidden className="size-5" />
           )}
         </button>
       </div>
 
       {/* Mobile Navigation */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-gray-200 bg-white">
-          <nav className="space-y-1 px-4 py-3">
-            {headerNavItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`block rounded-md px-3 py-2 text-base font-medium ${
-                  isActive(item.href)
-                    ? 'bg-gray-100 text-gray-900'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                }`}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.title}
-              </Link>
-            ))}
+      <div
+        id="mobile-menu"
+        inert={!mobileMenuOpen}
+        className={`grid overflow-hidden border-border bg-background transition-[grid-template-rows] duration-200 ease-out min-[900px]:hidden ${
+          mobileMenuOpen ? 'grid-rows-[1fr] border-t' : 'grid-rows-[0fr]'
+        }`}
+      >
+        <nav aria-label="Mobile" className="min-h-0">
+          <div className="flex flex-col px-5 py-3 sm:px-8">
+            {headerNavItems.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex h-11 items-center border-l-2 pl-3 text-[0.9375rem] transition-colors ${
+                    active
+                      ? 'border-primary font-medium text-foreground'
+                      : 'border-transparent text-ink-secondary hover:text-foreground'
+                  }`}
+                >
+                  {item.title}
+                </Link>
+              );
+            })}
             <a
               href="/Ankul_Choudhry_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 block rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-center text-base font-medium text-gray-900 hover:bg-gray-100"
               onClick={() => setMobileMenuOpen(false)}
+              className={`${buttonOutline} mt-3 mb-2 w-full`}
             >
-              Resume (PDF)
+              <FileText aria-hidden className="size-4 text-muted-foreground" />
+              Resume
             </a>
-          </nav>
-        </div>
-      )}
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }
