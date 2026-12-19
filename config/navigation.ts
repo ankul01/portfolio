@@ -26,11 +26,12 @@ export const sidebarConfig: Record<string, NavItem[]> = {
     { title: 'Connect', href: '#connect' },
   ],
   '/leadership-principles': [
-    { title: 'Stay Technical', href: '#stay-technical' },
-    { title: 'Build for Predictability', href: '#build-predictability' },
-    { title: 'Invest in the Craft', href: '#invest-craft' },
-    { title: 'Teams Compound', href: '#teams-compound' },
-    { title: 'Own the Outcome', href: '#own-outcome' },
+    { title: '01 Stay Technical', href: '#stay-technical' },
+    { title: '02 Build for Predictability', href: '#build-for-predictability' },
+    { title: '03 Invest in the Craft', href: '#invest-in-the-craft' },
+    { title: '04 Teams Compound', href: '#teams-compound' },
+    { title: '05 Own the Outcome', href: '#own-the-outcome' },
+    { title: 'Operating Cadence', href: '#operating-cadence' },
   ],
   '/architecture-decisions': [
     { title: 'Embedded Insurance Platform', href: '#embedded-insurance' },
