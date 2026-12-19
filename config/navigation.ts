@@ -34,11 +34,9 @@ export const sidebarConfig: Record<string, NavItem[]> = {
   ],
   '/architecture-decisions': [
     { title: 'Embedded Insurance Platform', href: '#embedded-insurance' },
-    { title: 'Partnership-One', href: '#partnership-one' },
-    { title: 'Ackcelerator', href: '#ackcelerator' },
-    { title: 'Credit Life & Combi', href: '#credit-life' },
-    { title: 'Payments & Checkout', href: '#payments-checkout' },
-    { title: 'SureOS Migration', href: '#sureos-migration' },
-    { title: 'Guiding Principles', href: '#principles' },
+    { title: 'Self-Service Onboarding', href: '#self-service-onboarding' },
+    { title: 'AI Fraud Detection (Build vs Buy)', href: '#ai-fraud-detection' },
+    { title: 'Snapdeal Payments & Checkout', href: '#payments-checkout' },
+    { title: 'Zero-Downtime Migration', href: '#zero-downtime-migration' },
   ],
 };

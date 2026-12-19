@@ -1,503 +1,485 @@
 import type { Metadata } from 'next';
+import { Check } from 'lucide-react';
 import Layout from '@/components/Layout';
+import {
+  PaymentsRoutingDiagram,
+  SelfServiceOnboardingDiagram,
+  ZeroDowntimeMigrationDiagram,
+} from '@/components/ArchitectureDiagrams';
 
 export const metadata: Metadata = {
   title: 'Architecture Decisions — Ankul Choudhry',
   description:
-    'Production architecture deep dives: Acko Embedded Insurance (~2K RPS, 60M+ txns/mo, p99 <200 ms, 100+ partners, ~$35M) and Snapdeal Payments (~10K RPS, 3.5x prepaid lift).',
+    'Production architecture decision records: Acko Embedded Insurance (~2K RPS, 60M+ txns/mo, 100+ partners, ~$35M), Self-Service Onboarding, AI Fraud Detection, Snapdeal Payments (~10K RPS, 3.5x lift), and Zero-Downtime Migration.',
   alternates: {
     canonical: '/architecture-decisions/',
   },
 };
 
-export default function ArchitectureDecisionsPage() {
+function AdrBlock({
+  step,
+  title,
+  children,
+}: {
+  step: string;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <Layout>
-      <h1>Architecture Decisions</h1>
-      
-      <p>
-        Production architectures I&apos;ve designed and led — real systems handling real traffic under 
-        real constraints.
+    <div className="grid gap-3 border-t border-border px-5 py-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6 sm:px-7">
+      <div>
+        <p className="eyebrow">{step}</p>
+        <h3 className="mt-1 text-sm font-semibold tracking-normal text-foreground">{title}</h3>
+      </div>
+      <div className="min-w-0">{children}</div>
+    </div>
+  );
+}
+
+function KpiPills({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 flex flex-wrap gap-2">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="metric rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-foreground"
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function RejectedList({
+  items,
+}: {
+  items: { option: string; reason: string }[];
+}) {
+  return (
+    <ul className="space-y-3">
+      {items.map((item) => (
+        <li key={item.option} className="relative pl-5 text-[0.9375rem] leading-relaxed text-ink-secondary">
+          <span aria-hidden className="absolute top-[0.7em] left-0 h-px w-2.5 bg-border-strong" />
+          <strong className="font-semibold text-foreground">{item.option}:</strong> {item.reason}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function ArchitectureDecisionsPage() {
+  const pageHeader = (
+    <header className="border-b border-border pt-10 pb-8 sm:pt-12 sm:pb-10 lg:pt-16">
+      <p className="eyebrow">Production architecture</p>
+      <h1 className="mt-4 max-w-[24ch] text-3xl font-semibold text-foreground sm:text-5xl">
+        Architecture Decisions
+      </h1>
+      <p className="mt-5 max-w-[66ch] text-base text-ink-secondary sm:text-[1.0625rem]">
+        Production architecture decisions owned under real revenue, throughput, and regulatory constraints —
+        structured around what was rejected, what was chosen, and what trade-offs were accepted.
       </p>
-      
-      <p>
-        These aren&apos;t textbook designs. They&apos;re the result of navigating tradeoffs between speed 
-        and correctness, convincing teams to invest in the right abstractions, and learning what actually 
-        matters when systems can&apos;t go down.
-      </p>
+    </header>
+  );
 
-      <section id="embedded-insurance">
-        <h2>Embedded Insurance Platform</h2>
-        <p className="text-gray-600 italic">
-          A production architecture handling high-throughput traffic with strict regulatory and financial correctness requirements.
-        </p>
+  return (
+    <Layout header={pageHeader} prose={false}>
+      <div className="space-y-8 sm:space-y-12">
+        {/* ADR-01: Embedded Insurance Platform */}
+        <article
+          id="embedded-insurance"
+          className="card-surface scroll-mt-24 overflow-hidden"
+        >
+          <header className="px-5 pt-6 pb-6 sm:px-7">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="metric text-xs text-muted-foreground">ADR-01 · Acko</span>
+              <span className="metric inline-flex items-center gap-1.5 rounded-full border border-success/20 bg-success-soft px-2.5 py-0.5 text-[0.6875rem] leading-5 font-medium text-success">
+                <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                Shipped
+              </span>
+            </div>
+            <h2 className="mt-3 text-2xl font-semibold text-foreground">
+              Shared Embedded Insurance Platform &amp; Integration Framework
+            </h2>
+            <KpiPills
+              items={[
+                '100+ Partners',
+                '~$35M Revenue Line',
+                '~2K RPS',
+                '60M+ Txns/Mo',
+                'p99 <200 ms',
+                '99.9% Uptime',
+              ]}
+            />
+          </header>
 
-        <h3>The Context</h3>
-        <p>
-          Embedded insurance integrates coverage directly into partner transaction journeys — device protection 
-          during mobile checkout, loan protection bundled with credit disbursement, travel insurance in ticket 
-          booking. It&apos;s highly automated, API-driven, real-time, and partner-distributed across e-commerce, 
-          fintech, and NBFC platforms.
-        </p>
-        <p>
-          Building this platform meant solving a fundamentally different problem than traditional insurance. 
-          We needed a <strong>configurable product engine, a reliable issuance pipeline, a financially correct 
-          ledger, and a compliant reporting backbone</strong> — all without rewriting the core for each new 
-          partner or line of business.
-        </p>
+          <AdrBlock step="01" title="Context & Stakes">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
+              Rapid partner demand across lending, travel, electronics, and life under strict insurance
+              regulatory compliance; each partner brought different payloads, auth models, and settlement
+              expectations across 3 product-aligned teams (20 engineers).
+            </p>
+          </AdrBlock>
 
-        <h3>Architecture Overview</h3>
-        <p>The platform is organized into <strong>6 bounded contexts</strong>:</p>
-        
-        <table className="w-full text-sm border-collapse border border-gray-200 my-4">
-          <thead>
-            <tr className="bg-gray-50">
-              <th className="border border-gray-200 px-4 py-2 text-left font-semibold">Domain</th>
-              <th className="border border-gray-200 px-4 py-2 text-left font-semibold">Responsibility</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Product Configuration</td>
-              <td className="border border-gray-200 px-4 py-2">Product, Plan, Cover, Benefit, SKU hierarchy</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Pricing &amp; Eligibility</td>
-              <td className="border border-gray-200 px-4 py-2">Grid-based pricing, rule engine for eligibility</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Policy &amp; Issuance</td>
-              <td className="border border-gray-200 px-4 py-2">Proposal → Underwriting → Policy → Certificate</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Finance &amp; Ledger</td>
-              <td className="border border-gray-200 px-4 py-2">Double-entry accounting, float wallet</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Claims</td>
-              <td className="border border-gray-200 px-4 py-2">FNOL, assessment, approval, payment, reserve tracking</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Partner &amp; Overlay</td>
-              <td className="border border-gray-200 px-4 py-2">Partner config, pricing/commission overrides</td>
-            </tr>
-          </tbody>
-        </table>
+          <AdrBlock step="02" title="Options Rejected & Why">
+            <RejectedList
+              items={[
+                {
+                  option: 'Custom per-partner forks/adapters',
+                  reason:
+                    'Fast for partner #1, but guaranteed linear engineering headcount growth, fragmented compliance audits, and unsustainable on-call load.',
+                },
+                {
+                  option: 'Big-bang rewrite before proving value',
+                  reason: 'High commercial risk without validating real partner edge cases.',
+                },
+              ]}
+            />
+          </AdrBlock>
 
-        <h3>Key Architecture Decisions &amp; Why I Made Them</h3>
+          <AdrBlock step="03" title="Decision & System Shape">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
+              Chose a shared, multi-tenant platform — aligned business and risk stakeholders, proved the
+              abstraction with one anchor partner first, then standardized canonical APIs, authentication, and
+              partner-specific configuration across all lines of business.
+            </p>
+          </AdrBlock>
 
-        <h4>Decision 1: Immutable Product Versioning</h4>
-        <p>
-          <strong>The problem:</strong> Early on, we allowed in-place plan edits. A pricing change propagated 
-          to active policies in production — incorrect premiums, regulatory exposure, and significant cleanup effort.
-        </p>
-        <p>
-          <strong>The decision:</strong> Plans are immutable once published. New version, soft-deprecate the 
-          old one, maintain backward compatibility. Partner overlays (custom pricing, modified eligibility) 
-          live in a separate layer.
-        </p>
-        <p>
-          <strong>The tradeoff:</strong> More storage, more version management complexity. But we never had 
-          that issue again. In a regulated industry, <strong>immutability is cheaper than incorrectness.</strong>
-        </p>
+          <AdrBlock step="04" title="Measured Outcome & Trade-off Accepted">
+            <div className="space-y-3">
+              <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-foreground">
+                <Check aria-hidden className="mt-1 size-4 shrink-0 text-success" />
+                <span>
+                  Standardized <strong>100+ partners</strong> enabling a <strong>~$35M revenue line</strong> at{' '}
+                  <strong>~2K RPS</strong> and <strong>60M+ transactions/month</strong>; reduced p99 latency
+                  from <strong>~500 ms to &lt;200 ms</strong> at <strong>99.9% uptime</strong> and cut
+                  on-call tickets from <strong>300+ to &lt;40/month</strong> within a quarter with zero
+                  regulatory non-compliances.
+                </span>
+              </p>
+              <p className="rounded-md border border-border bg-surface px-4 py-3 text-sm leading-relaxed text-ink-secondary">
+                <span className="eyebrow mr-2 text-warning">Trade-off accepted</span>
+                Higher upfront schema and governance discipline for early partners — mitigated by piloting with
+                one partner and exposing clean extension hooks.
+              </p>
+            </div>
+          </AdrBlock>
+        </article>
 
-        <h4>Decision 2: Grid-Based Pricing Over Runtime Actuarial Models</h4>
-        <p>
-          <strong>The problem:</strong> Traditional insurance uses complex actuarial models at runtime. 
-          Embedded insurance operates at a scale and speed where runtime computation introduces latency and 
-          failure points.
-        </p>
-        <p>
-          <strong>The decision:</strong> Pre-computed pricing grids versioned and preloaded in memory, with 
-          partner-level overrides.
-        </p>
-        <p>
-          <strong>Why this matters:</strong> At high throughput, every millisecond of pricing computation 
-          counts. Grids give us <strong>deterministic, auditable pricing</strong> with zero runtime risk. 
-          The grid versioning also simplified regulatory compliance — when regulators ask &quot;what rate did 
-          this policy get?&quot;, we can point to the exact grid version.
-        </p>
+        {/* ADR-02: Self-Service Onboarding */}
+        <article
+          id="self-service-onboarding"
+          className="card-surface scroll-mt-24 overflow-hidden"
+        >
+          <header className="px-5 pt-6 pb-6 sm:px-7">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="metric text-xs text-muted-foreground">ADR-02 · Acko</span>
+              <span className="metric inline-flex items-center gap-1.5 rounded-full border border-success/20 bg-success-soft px-2.5 py-0.5 text-[0.6875rem] leading-5 font-medium text-success">
+                <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                Shipped
+              </span>
+            </div>
+            <h2 className="mt-3 text-2xl font-semibold text-foreground">
+              Config-Driven Self-Service Partner Onboarding
+            </h2>
+            <KpiPills items={['~1 Week → ~2 Hours', '30+ Workflows', 'Zero Deployments']} />
+          </header>
 
-        <h4>Decision 3: Double-Entry Immutable Ledger</h4>
-        <p>
-          <strong>The problem:</strong> This is where most naive insurance systems fail. When I inherited 
-          the financial pipeline, there were data inconsistencies between the ledger, finance systems, and 
-          compliance reports. Financial closures were slow.
-        </p>
-        <p>
-          <strong>The decision:</strong> Every financial movement creates balanced journal entries in an 
-          immutable, append-only ledger. Never mix business tables with ledger tables. Never update ledger 
-          rows — ever.
-        </p>
-        <ul>
-          <li><strong>Premium collection:</strong> Debit Partner Float → Credit Premium Receivable</li>
-          <li><strong>Allocation:</strong> Debit Premium Receivable → Credit Insurer Payable + Commission Payable</li>
-          <li><strong>Settlement:</strong> Debit Insurer Payable → Credit Bank Account</li>
-        </ul>
-        <p>
-          <strong>The organizational challenge:</strong> The engineering team initially wanted a simpler 
-          approach. An immutable ledger is harder to build, harder to debug, and requires more storage. I had 
-          to make the case that in a regulated financial system, <strong>correctness is non-negotiable</strong> — 
-          and that the alternative (a mutable financial record) was a ticking time bomb.
-        </p>
-        <p>
-          <strong>The result:</strong> Closure time reduced significantly. Reporting accuracy improved. The 
-          ledger became the single source of truth for regulatory and financial reporting across all partners.
-        </p>
+          <AdrBlock step="01" title="Context & Stakes">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
+              Engineering teams were bottlenecked releasing code for routine partner onboarding, pricing
+              tweaks, and business-rule changes.
+            </p>
+          </AdrBlock>
 
-        <h4>Decision 4: Failure Handling as a First-Class Concern</h4>
-        <p>
-          <strong>The philosophy:</strong> In high-throughput insurance systems, every failure mode needs a 
-          recovery path, and every recovery path needs testing.
-        </p>
-        
-        <table className="w-full text-sm border-collapse border border-gray-200 my-4">
-          <thead>
-            <tr className="bg-gray-50">
-              <th className="border border-gray-200 px-4 py-2 text-left font-semibold">Scenario</th>
-              <th className="border border-gray-200 px-4 py-2 text-left font-semibold">Strategy</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Payment success, issuance failure</td>
-              <td className="border border-gray-200 px-4 py-2">Compensation workflow → Retry → If irrecoverable, refund + reversal entry</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Policy created, ledger fails</td>
-              <td className="border border-gray-200 px-4 py-2">Mark pending, retry ledger. Never leave a policy without ledger entries</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Ledger posted, COI fails</td>
-              <td className="border border-gray-200 px-4 py-2">Non-financial failure — retry independently, never reverse ledger</td>
-            </tr>
-            <tr>
-              <td className="border border-gray-200 px-4 py-2">Duplicate requests</td>
-              <td className="border border-gray-200 px-4 py-2">Idempotency keys + unique proposal reference + state validation</td>
-            </tr>
-          </tbody>
-        </table>
-        
-        <p>
-          <strong>The lesson:</strong> Designing failure handling up front is what separates systems that 
-          work at demo scale from systems that work at production scale. At high volume, even a tiny failure 
-          rate without a recovery path is unacceptable.
-        </p>
+          <AdrBlock step="02" title="Options Rejected & Why">
+            <RejectedList
+              items={[
+                {
+                  option: 'Keeping business rules in code with faster CI/CD',
+                  reason:
+                    'Still kept engineers on the critical path for every partner launch and commercial pricing change.',
+                },
+                {
+                  option: 'Full no-code general-purpose workflow engine',
+                  reason: 'Over-engineered for domain needs and harder to audit for regulatory correctness.',
+                },
+              ]}
+            />
+          </AdrBlock>
 
-        <h4>Decision 5: Reporting Architecture — Separate Reads from Writes</h4>
-        <p>
-          <strong>The decision:</strong> Operational DB → Event Stream → Reporting Warehouse → Regulatory 
-          Reports. Never run heavy reports on the transactional database. Reporting is eventually consistent — 
-          never block issuance for a reporting write.
-        </p>
-        <p>
-          <strong>Why:</strong> When regulators and finance teams need reports, they need them accurate and 
-          fast. But generating reports from a high-throughput database would degrade the very system generating 
-          the data. This separation gave us <strong>compliant reporting with audit trails</strong> without 
-          sacrificing platform performance.
-        </p>
+          <AdrBlock step="03" title="Decision & System Shape">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
+              Extracted partner workflows, pricing matrices, and business rules into versioned, validated
+              configuration across 30+ workflows so product and ops teams could onboard partners without
+              engineering deployments.
+            </p>
+            <SelfServiceOnboardingDiagram />
+          </AdrBlock>
 
-        <h3>Production Guarantees</h3>
-        <ul>
-          <li>Daily reconciliation comparing ledger vs float vs settlement</li>
-          <li>Event replay safety for disaster recovery</li>
-          <li>Versioned pricing models with full audit trails</li>
-          <li>Immutable ledger (append-only, no updates)</li>
-          <li>Unique constraints on proposal references</li>
-          <li>Idempotency keys on all mutating APIs</li>
-        </ul>
+          <AdrBlock step="04" title="Measured Outcome & Trade-off Accepted">
+            <div className="space-y-3">
+              <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-foreground">
+                <Check aria-hidden className="mt-1 size-4 shrink-0 text-success" />
+                <span>
+                  Cut partner launch time from <strong>~1 week to ~2 hours</strong> without code deployments
+                  across <strong>30+ workflows</strong>, freeing 20 engineers to focus on platform reliability
+                  and new product lines.
+                </span>
+              </p>
+              <p className="rounded-md border border-border bg-surface px-4 py-3 text-sm leading-relaxed text-ink-secondary">
+                <span className="eyebrow mr-2 text-warning">Trade-off accepted</span>
+                Configuration mistakes can impact live issuance — mitigated via strict schema validation,
+                dry-run checks, and versioned rollback.
+              </p>
+            </div>
+          </AdrBlock>
+        </article>
 
-        <h3>Platform Results</h3>
-        <ul>
-          <li><strong>~2K RPS and 60M+ transactions/month</strong> with zero-downtime migrations</li>
-          <li><strong>p99 latency reduced from ~500 ms to &lt;200 ms</strong> at <strong>99.9% uptime</strong>; on-call alerts cut from <strong>300+ to &lt;40/month</strong></li>
-          <li><strong>100+ partners</strong> onboarded, enabling a <strong>~$35M revenue line</strong></li>
-          <li>Zero regulatory non-compliances across audits</li>
-        </ul>
-      </section>
+        {/* ADR-03: AI Fraud Detection */}
+        <article
+          id="ai-fraud-detection"
+          className="card-surface scroll-mt-24 overflow-hidden"
+        >
+          <header className="px-5 pt-6 pb-6 sm:px-7">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="metric text-xs text-muted-foreground">ADR-03 · Acko</span>
+              <span className="metric inline-flex items-center gap-1.5 rounded-full border border-success/20 bg-success-soft px-2.5 py-0.5 text-[0.6875rem] leading-5 font-medium text-success">
+                <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                Shipped
+              </span>
+            </div>
+            <h2 className="mt-3 text-2xl font-semibold text-foreground">
+              Provider-Swappable AI Fraud-Detection Platform
+            </h2>
+            <KpiPills items={['Build vs. Buy', 'Swappable AI Providers', '2 Product Lines']} />
+          </header>
 
-      <section id="partnership-one">
-        <h2>Unified Partner Integration Layer</h2>
-        <p className="text-gray-600 italic">
-          How I eliminated fragmented partner APIs across business lines and built a platform nobody asked for.
-        </p>
+          <AdrBlock step="01" title="Context & Stakes">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
+              Needed AI-powered fraud detection across embedded insurance flows without locking core issuance
+              pipelines to a single external vendor or stalling delivery on multi-quarter in-house ML training.
+            </p>
+          </AdrBlock>
 
-        <h3>The Problem I Saw</h3>
-        <p>
-          The company had grown fast. Each business line had its own partner integration logic — different 
-          authentication mechanisms, different API contracts, different onboarding flows. Every new partner 
-          meant rebuilding integration logic that already existed somewhere else in the org.
-        </p>
-        <p>
-          The cost wasn&apos;t just engineering hours. It was <strong>inconsistent partner experience, 
-          painful debugging, and an inability to launch new products quickly</strong> because every launch 
-          required re-integration with existing partners.
-        </p>
+          <AdrBlock step="02" title="Options Rejected & Why">
+            <RejectedList
+              items={[
+                {
+                  option: 'Building custom in-house ML models from scratch immediately',
+                  reason: 'Slow time-to-value and high ongoing model-ops burden before proving domain ROI.',
+                },
+                {
+                  option: 'Direct point-to-point integration with one third-party AI vendor',
+                  reason:
+                    'Created vendor lock-in, brittle partner-specific hacks, and blast radius if vendor latency spiked.',
+                },
+              ]}
+            />
+          </AdrBlock>
 
-        <h3>The Architecture Decision</h3>
-        <p>
-          I proposed and led a <strong>unified partner integration platform</strong> standardizing APIs, 
-          authentication, and onboarding across all business lines.
-        </p>
-        <p>The key design decisions:</p>
-        <ul>
-          <li><strong>Shared authentication and authorization layer</strong> — one authentication mechanism for all partner interactions, regardless of product line</li>
-          <li><strong>Unified policy issuance and claim service standards</strong> — common API contracts with product-specific extensions rather than product-specific APIs</li>
-          <li><strong>Reusable SDKs and unified API documentation</strong> — partners integrate once, access all product lines</li>
-          <li><strong>Multi-LOB coordination layer</strong> — routing and orchestration across business lines without coupling</li>
-        </ul>
+          <AdrBlock step="03" title="Decision & System Shape">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
+              Integrated a third-party AI vendor behind a reusable internal fraud-detection framework featuring
+              a provider-swappable adapter interface, partner-specific risk thresholds/configuration, and clean
+              timeout/fallback isolation.
+            </p>
+          </AdrBlock>
 
-        <h3>The Organizational Challenge</h3>
-        <p>
-          The technical design was the easy part. The hard part was <strong>getting multiple independent teams 
-          to agree on shared standards.</strong> Each team had their own integration patterns.
-        </p>
-        <p>
-          I chose to lead by influence rather than authority. I didn&apos;t have organizational control over 
-          the other teams. So I built the platform within my team first, proved the value, and let adoption 
-          happen through results:
-        </p>
-        <ul>
-          <li>Started with my own team as the proving ground</li>
-          <li>Demonstrated measurable improvements in integration speed</li>
-          <li>Made the alternative — continuing with fragmented APIs — obviously worse</li>
-        </ul>
+          <AdrBlock step="04" title="Measured Outcome & Trade-off Accepted">
+            <div className="space-y-3">
+              <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-foreground">
+                <Check aria-hidden className="mt-1 size-4 shrink-0 text-success" />
+                <span>
+                  Shipped production AI fraud detection quickly and reused the exact same framework across{' '}
+                  <strong>2 product lines</strong> with zero vendor coupling in core business services.
+                </span>
+              </p>
+              <p className="rounded-md border border-border bg-surface px-4 py-3 text-sm leading-relaxed text-ink-secondary">
+                <span className="eyebrow mr-2 text-warning">Trade-off accepted</span>
+                Slight abstraction overhead for the first integration — paid back immediately on the second
+                product line and preserved leverage to swap AI providers.
+              </p>
+            </div>
+          </AdrBlock>
+        </article>
 
-        <h3>Results</h3>
-        <ul>
-          <li>Standardized APIs, auth, and configuration across <strong>100+ partners</strong>, enabling a <strong>~$35M revenue line</strong></li>
-          <li>Eliminated redundant integration logic across 3 product-aligned teams (20 engineers)</li>
-          <li>Directly enabled rapid launches of multiple new product lines and reusable AI fraud detection across 2 product lines</li>
-        </ul>
-      </section>
+        {/* ADR-04: Snapdeal Payments & Checkout */}
+        <article
+          id="payments-checkout"
+          className="card-surface scroll-mt-24 overflow-hidden"
+        >
+          <header className="px-5 pt-6 pb-6 sm:px-7">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="metric text-xs text-muted-foreground">ADR-04 · Snapdeal</span>
+              <span className="metric inline-flex items-center gap-1.5 rounded-full border border-success/20 bg-success-soft px-2.5 py-0.5 text-[0.6875rem] leading-5 font-medium text-success">
+                <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                Shipped
+              </span>
+            </div>
+            <h2 className="mt-3 text-2xl font-semibold text-foreground">
+              Payments Routing, Failover &amp; Checkout Decoupling
+            </h2>
+            <KpiPills
+              items={['~10K RPS', '3.5x Prepaid Lift', '+~2% UPI Lift', '3 Teams / 12+ Eng']}
+            />
+          </header>
 
-      <section id="ackcelerator">
-        <h2>Partner Onboarding Framework</h2>
-        <p className="text-gray-600 italic">
-          How I turned a multi-day manual process into a self-service flow.
-        </p>
+          <AdrBlock step="01" title="Context & Stakes">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
+              Led 3 teams (12+ engineers) owning checkout, payments, order management, and returns/refunds at
+              Snapdeal during peak flash sales (~10K RPS), where tightly coupled storefront releases and static
+              gateway routing directly hurt conversion and availability.
+            </p>
+          </AdrBlock>
 
-        <h3>The Problem</h3>
-        <p>
-          Every new partner onboarding required <strong>multiple days of engineering time</strong> — credential 
-          setup, configuration, validation, QA checks, deployment approvals. With many active partners and a 
-          growing pipeline, the engineering team was becoming a bottleneck to business growth.
-        </p>
+          <AdrBlock step="02" title="Options Rejected & Why">
+            <RejectedList
+              items={[
+                {
+                  option: 'Static gateway configuration with manual ops switching',
+                  reason: 'Too slow during live gateway degradation, causing cascading checkout failures.',
+                },
+                {
+                  option: 'Keeping checkout inside the monolithic storefront',
+                  reason: 'Every storefront UI push risked breaking the purchase path during peak sales.',
+                },
+              ]}
+            />
+          </AdrBlock>
 
-        <h3>The Architecture Decision</h3>
-        <p>Build a <strong>self-service onboarding platform</strong> that eliminates engineering involvement from routine partner setup:</p>
-        <ul>
-          <li><strong>Self-serve APIs and UI workflows</strong> for configuration and credential management</li>
-          <li><strong>Automated validation and QA checks</strong> — no engineering review needed for standard onboarding</li>
-          <li><strong>Workflow automation integration</strong> for access and deployment approvals</li>
-          <li><strong>Built on top of the unified API layer</strong> for instant partner connectivity</li>
-        </ul>
+          <AdrBlock step="03" title="Decision & System Shape">
+            <ol className="divide-y divide-border">
+              <li className="grid grid-cols-[1.75rem_minmax(0,1fr)] pb-4">
+                <span className="metric pt-0.5 text-xs text-muted-foreground">01</span>
+                <div>
+                  <p className="text-[0.9375rem] font-semibold text-foreground">
+                    Dynamic Multi-Gateway Routing &amp; Auto-Failover
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+                    Routed traffic by live gateway health and success rates with circuit breakers, strict
+                    idempotency keys, and automated reconciliation to prevent double-charging during
+                    switchover.
+                  </p>
+                </div>
+              </li>
+              <li className="grid grid-cols-[1.75rem_minmax(0,1fr)] py-4">
+                <span className="metric pt-0.5 text-xs text-muted-foreground">02</span>
+                <div>
+                  <p className="text-[0.9375rem] font-semibold text-foreground">
+                    Checkout-Storefront Decoupling
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+                    Separated checkout into an independently deployable service to isolate flash-sale traffic
+                    spikes and allow independent releases, creating a clean runway for{' '}
+                    <strong className="font-semibold text-foreground">UPI collect/intent</strong> flows and a{' '}
+                    <strong className="font-semibold text-foreground">closed refund wallet</strong> for
+                    near-instant COD refunds and campaign credits.
+                  </p>
+                </div>
+              </li>
+              <li className="grid grid-cols-[1.75rem_minmax(0,1fr)] pt-4">
+                <span className="metric pt-0.5 text-xs text-muted-foreground">03</span>
+                <div>
+                  <p className="text-[0.9375rem] font-semibold text-foreground">Security Foundation</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+                    Built a <strong className="font-semibold text-foreground">PCI-compliant vault</strong> for
+                    payment-gateway keys and enforced strict application security across payment workflows
+                    (owned as Lead SWE prior to EM scope).
+                  </p>
+                </div>
+              </li>
+            </ol>
+            <PaymentsRoutingDiagram />
+          </AdrBlock>
 
-        <h3>The Tradeoff</h3>
-        <p>
-          The pushback was real: <em>&quot;We only onboard a few partners a month. Why build a platform for that?&quot;</em>
-        </p>
-        <p>
-          The bet wasn&apos;t about current volume. It was about where the business was heading. This was an{' '}
-          <strong>investment in organizational scalability</strong> — and it paid off when we needed to 
-          rapidly onboard partners for new product launches.
-        </p>
+          <AdrBlock step="04" title="Measured Outcome & Trade-off Accepted">
+            <div className="space-y-3">
+              <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-foreground">
+                <Check aria-hidden className="mt-1 size-4 shrink-0 text-success" />
+                <span>
+                  Lifted prepaid conversion <strong>3.5x</strong> via dynamic failover, added a further{' '}
+                  <strong>+~2% prepaid lift</strong> from UPI collect/intent flows, eliminated cross-team
+                  release bottlenecks, and prevented double-charging across peak events.
+                </span>
+              </p>
+              <p className="rounded-md border border-border bg-surface px-4 py-3 text-sm leading-relaxed text-ink-secondary">
+                <span className="eyebrow mr-2 text-warning">Trade-off accepted</span>
+                Added operational complexity in distributed reconciliation and multi-gateway contract testing —
+                mitigated via automated reconciliation jobs and strict idempotency invariants.
+              </p>
+            </div>
+          </AdrBlock>
+        </article>
 
-        <h3>Results</h3>
-        <ul>
-          <li>Onboarding time reduced from <strong>~1 week to ~2 hours</strong> across <strong>30+ workflows</strong></li>
-          <li>Self-service partner setup with near-zero engineering involvement</li>
-          <li>Framework reused across all business lines for partner setup</li>
-        </ul>
-      </section>
+        {/* ADR-05: Zero-Downtime Migration */}
+        <article
+          id="zero-downtime-migration"
+          className="card-surface scroll-mt-24 overflow-hidden"
+        >
+          <header className="px-5 pt-6 pb-6 sm:px-7">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="metric text-xs text-muted-foreground">ADR-05 · Acko</span>
+              <span className="metric inline-flex items-center gap-1.5 rounded-full border border-success/20 bg-success-soft px-2.5 py-0.5 text-[0.6875rem] leading-5 font-medium text-success">
+                <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                Shipped
+              </span>
+            </div>
+            <h2 className="mt-3 text-2xl font-semibold text-foreground">
+              Zero-Downtime Core Platform Migration
+            </h2>
+            <KpiPills
+              items={['0 Downtime', '99.9% Uptime', 'p99 ~500 ms → <200 ms', 'On-Call 300+ → <40/Mo']}
+            />
+          </header>
 
-      <section id="credit-life">
-        <h2>New Business Line: Life Insurance</h2>
-        <p className="text-gray-600 italic">
-          Architecture decisions behind launching a new insurance vertical and a hybrid product.
-        </p>
+          <AdrBlock step="01" title="Context & Stakes">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
+              Legacy issuance and claims systems needed consolidation onto a unified core platform without
+              interrupting high-throughput partner traffic or risking data divergence.
+            </p>
+          </AdrBlock>
 
-        <h3>The Problem</h3>
-        <p>
-          The company was a General Insurance company entering Life Insurance — a completely different regulatory 
-          domain, actuarial model, and compliance framework. And after establishing the initial product, the 
-          challenge deepened: could we combine GI and LI into a <strong>single hybrid product</strong>?
-        </p>
+          <AdrBlock step="02" title="Options Rejected & Why">
+            <RejectedList
+              items={[
+                {
+                  option: 'Maintenance-window cutover ("big-bang switch")',
+                  reason: 'Unacceptable SLA breach for 24/7 embedded partners and high rollback risk.',
+                },
+              ]}
+            />
+          </AdrBlock>
 
-        <h3>Key Architecture Decisions</h3>
-        <p>
-          <strong>Decision 1: Build for configurability, not speed.</strong> The team wanted to hardcode 
-          assumptions to ship faster. I pushed for building issuance, endorsement, and claims systems that 
-          could extend to future products. This slowed the initial launch — but subsequent products shipped 
-          faster <em>because</em> the foundations were right.
-        </p>
-        <p>
-          <strong>Decision 2: Cross-entity policy ownership model.</strong> For the hybrid product, we designed 
-          a flexible ownership model allowing either LOB (GI or LI) to lead issuance while maintaining 
-          independent claims control. This required <strong>dual-regulatory orchestration</strong> — premium 
-          apportioning rules that satisfied both regulatory frameworks simultaneously.
-        </p>
-        <p>
-          <strong>Decision 3: Compliance architecture.</strong> When new regulatory guidelines required 
-          separating covers with different durations under distinct master policies, we designed a{' '}
-          <strong>flexible policy framework</strong> — issuing multiple policies linked under a virtual 
-          &quot;shallow&quot; policy while keeping partner integration unchanged. Zero partner-side API changes.
-        </p>
+          <AdrBlock step="03" title="Decision & System Shape">
+            <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
+              Executed an incremental strangler/shadow migration with dual-run parity verification,
+              cohort-by-cohort partner traffic shifting, and tested instant rollback switches — personally
+              staying close to architecture and rollback reviews.
+            </p>
+            <ZeroDowntimeMigrationDiagram />
+          </AdrBlock>
 
-        <h3>The Organizational Lesson</h3>
-        <p>
-          Building in regulated environments taught me that <strong>technical competence alone isn&apos;t 
-          enough.</strong> Earning the trust of compliance, actuarial, and finance teams — all of whom had 
-          legitimate concerns about a tech team moving fast — was more important than the architecture itself. 
-          I invested weeks in cross-functional alignment before writing a line of code.
-        </p>
-
-        <h3>Results</h3>
-        <ul>
-          <li>Successfully launched new Life Insurance vertical with zero regulatory non-compliances</li>
-          <li>Delivered a first-of-its-kind hybrid GI + LI product</li>
-          <li>Core systems reused for subsequent product launches</li>
-          <li>Scalable compliance architecture for future regulatory updates</li>
-        </ul>
-      </section>
-
-      <section id="payments-checkout">
-        <h2>Payments &amp; Checkout Platform (Snapdeal)</h2>
-        <p className="text-gray-600 italic">
-          Architecture decisions for systems handling ~10K RPS during peak e-commerce events.
-        </p>
-
-        <h3>The Context</h3>
-        <p>
-          At <strong>Snapdeal</strong>, I led 3 teams (12+ engineers) owning checkout, payments, and order management — platforms that{' '}
-          <strong>could not go down</strong> at ~10K RPS during flash sales and high-traffic events. This was where I 
-          learned to think about scale, reliability, and the operational reality of mission-critical systems.
-        </p>
-
-        <h3>Key Architecture Decisions</h3>
-
-        <h4>Decision 1: Closed-Wallet System for Instant Payments</h4>
-        <p>
-          <strong>The problem:</strong> External payment settlements took 5–7 days for refunds. In e-commerce, 
-          slow refunds destroy customer trust.
-        </p>
-        <p>
-          <strong>The decision:</strong> Built an internal wallet for instant payments and refunds without 
-          external settlement delays. Users could add money and checkout instantly. Refunds credited 
-          immediately to wallet balance.
-        </p>
-        <p>
-          <strong>The tradeoff:</strong> Managing an internal float wallet introduced financial reconciliation 
-          complexity. But instant refunds — versus multi-day bank reversals — was a customer experience decision 
-          that justified the engineering investment.
-        </p>
-
-        <h4>Decision 2: Multi-Provider Payment Gateway with Automatic Failover</h4>
-        <p>
-          <strong>The problem:</strong> Single payment provider = single point of failure during the 
-          highest-traffic moments.
-        </p>
-        <p><strong>The decision:</strong> Integrated multiple payment providers with:</p>
-        <ul>
-          <li>Automatic retry with gateway success-rate failover, idempotency, and automated reconciliation</li>
-          <li>Configurable routing rules (cost optimization, success rate)</li>
-          <li>Health monitoring with circuit breakers, plus UPI collect/intent flows and decoupled checkout from the storefront</li>
-        </ul>
-        <p><strong>The result:</strong> <strong>3.5x prepaid conversion lift</strong> via intelligent gateway failover and <strong>+~2% prepaid lift</strong> from UPI collect/intent.</p>
-
-        <h4>Decision 3: Flash Sale Concurrency Patterns</h4>
-        <p>
-          <strong>The problem:</strong> During flash sales, thousands of users trying to buy the same limited 
-          inventory simultaneously. Overselling = customer complaints, refund costs, and trust erosion.
-        </p>
-        <p><strong>The decisions:</strong></p>
-        <ul>
-          <li><strong>Pessimistic locking</strong> at the inventory layer to prevent oversells</li>
-          <li><strong>Time-limited cart holds</strong> to prevent inventory stockpiling</li>
-          <li><strong>Queue-based checkout</strong> during extreme traffic spikes</li>
-          <li><strong>Inventory holds with timeout</strong> — reserve stock during checkout, release on failure</li>
-        </ul>
-        <p><strong>The result:</strong> Zero inventory oversells during flash sales. High throughput sustained during sale events.</p>
-
-        <h4>Decision 4: HSM-Based Key Management</h4>
-        <p>
-          <strong>The problem:</strong> Payment gateway credentials stored in application config or environment 
-          variables = security vulnerability.
-        </p>
-        <p>
-          <strong>The decision:</strong> HSM-based encryption for all payment credentials. Credentials never 
-          stored in application config. Key rotation without service restart.
-        </p>
-        <p>
-          <strong>Why this matters:</strong> Not glamorous. Not visible. But foundational security decisions 
-          are the ones that prevent the headlines you never want to see.
-        </p>
-      </section>
-
-      <section id="sureos-migration">
-        <h2>Core Platform Modernization</h2>
-        <p className="text-gray-600 italic">
-          Zero-downtime migration of high-throughput systems to a unified core platform.
-        </p>
-
-        <h3>The Problem</h3>
-        <p>
-          Multiple products ran on legacy stacks with frequent scalability issues. The migration to a modern 
-          platform was essential for unification and future product reuse — but it involved migrating systems 
-          handling high-throughput traffic at peak.
-        </p>
-
-        <h3>The Architecture Approach</h3>
-        <ul>
-          <li><strong>Phase-wise migration</strong> of issuance and claim modules with rollback capability at every stage</li>
-          <li><strong>Domain-driven design patterns</strong> for clean service boundaries</li>
-          <li><strong>Observability and metrics tracking</strong> for faster RCA and rollout safety</li>
-          <li><strong>Shadow traffic testing</strong> before cutting over production traffic</li>
-        </ul>
-
-        <h3>The Leadership Challenge</h3>
-        <p>
-          The hardest part wasn&apos;t the technical migration — it was <strong>managing organizational 
-          risk.</strong> A failed migration at high volume would impact real customers, real partners, and 
-          real revenue. I had to balance the team&apos;s confidence with appropriate caution, ensure fallback 
-          plans were tested (not just documented), and maintain stakeholder trust throughout a multi-phase rollout.
-        </p>
-
-        <h3>Results</h3>
-        <ul>
-          <li><strong>Zero downtime</strong> during migration — including the highest-traffic partner</li>
-          <li><strong>99.9% uptime</strong>, <strong>p99 &lt;200 ms</strong> (from ~500 ms), and on-call alerts reduced from <strong>300+ to &lt;40/month</strong></li>
-          <li>Unified platform across all business lines, enabling faster releases</li>
-          <li>Platform ready for new product lines</li>
-        </ul>
-      </section>
-
-      <section id="principles">
-        <h2>What Ties These Decisions Together</h2>
-        
-        <div className="bg-blue-50 border-l-4 border-blue-500 p-4 my-6">
-          <p className="font-semibold text-blue-900 mb-3">
-            Across all these systems, three principles have guided my architecture decisions:
-          </p>
-          <ol className="list-decimal list-inside space-y-2 text-blue-900">
-            <li>
-              <strong>Correctness over convenience</strong> — Immutable ledgers, idempotency keys, and 
-              append-only logs are harder to build. But in regulated, high-throughput environments, 
-              shortcuts become liabilities.
-            </li>
-            <li>
-              <strong>Build the platform before you need it</strong> — The unified integration layer, 
-              onboarding framework, and configurable product engine all required upfront investment that 
-              wasn&apos;t tied to immediate features. Every one of them paid for itself multiple times over.
-            </li>
-            <li>
-              <strong>The organizational decision is harder than the technical one</strong> — Choosing the 
-              right architecture is important. But getting teams, stakeholders, and regulators aligned behind 
-              that choice is where leadership actually happens.
-            </li>
-          </ol>
-        </div>
-      </section>
+          <AdrBlock step="04" title="Measured Outcome & Trade-off Accepted">
+            <div className="space-y-3">
+              <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-foreground">
+                <Check aria-hidden className="mt-1 size-4 shrink-0 text-success" />
+                <span>
+                  Completed migration with <strong>zero downtime</strong> including the highest-traffic
+                  partner, sustaining <strong>99.9% uptime</strong>, <strong>&lt;200 ms p99 latency</strong>,
+                  and <strong>&lt;40 monthly on-call alerts</strong> on a unified platform ready for new
+                  product lines.
+                </span>
+              </p>
+              <p className="rounded-md border border-border bg-surface px-4 py-3 text-sm leading-relaxed text-ink-secondary">
+                <span className="eyebrow mr-2 text-warning">Trade-off accepted</span>
+                Temporary dual-maintenance and parity-checking overhead during migration — bounded by strict
+                cohort exit criteria.
+              </p>
+            </div>
+          </AdrBlock>
+        </article>
+      </div>
     </Layout>
   );
 }
