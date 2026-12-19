@@ -19,6 +19,7 @@ export const sidebarConfig: Record<string, NavItem[]> = {
   '/about': [
     { title: 'Background', href: '#background' },
     { title: 'Experience', href: '#experience' },
+    { title: 'Open-Source & AI', href: '#open-source-ai' },
     { title: 'Leadership Impact', href: '#leadership-impact' },
     { title: 'How I Lead', href: '#how-i-lead' },
     { title: 'Technical Depth', href: '#technical-depth' },
