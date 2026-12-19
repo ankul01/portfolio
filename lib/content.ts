@@ -240,6 +240,14 @@ export interface LeadershipContent {
   };
 }
 
+export type CapabilityIconName =
+  | 'workflow'
+  | 'shield-check'
+  | 'layers'
+  | 'zap'
+  | 'layout-dashboard'
+  | 'rocket';
+
 export interface AgentFactoryContent {
   metadata: PageMetadata;
   header: {
@@ -276,6 +284,31 @@ export interface AgentFactoryContent {
       label: string;
       segments: RichText;
     };
+  };
+  systemInAction: {
+    id: string;
+    label: string;
+    title: string;
+    intro: string;
+    screenshots: Array<{
+      label: string;
+      src: string;
+      width: number;
+      height: number;
+      alt: string;
+      caption: string;
+    }>;
+  };
+  capabilities: {
+    id: string;
+    label: string;
+    title: string;
+    cards: Array<{
+      index: string;
+      title: string;
+      description: string;
+      icon: CapabilityIconName;
+    }>;
   };
   governanceAndGuardrails: {
     id: string;
@@ -830,6 +863,8 @@ function validateAgentFactoryContent(raw: unknown): AgentFactoryContent {
   const pipeline = assertRecord(root.pipelineArchitecture, file, 'pipelineArchitecture');
   const twoTier = assertRecord(root.twoTierArchitecture, file, 'twoTierArchitecture');
   const tradeoff = assertRecord(twoTier.tradeoff, file, 'twoTierArchitecture.tradeoff');
+  const systemInAction = assertRecord(root.systemInAction, file, 'systemInAction');
+  const capabilities = assertRecord(root.capabilities, file, 'capabilities');
   const governance = assertRecord(root.governanceAndGuardrails, file, 'governanceAndGuardrails');
   const outcomes = assertRecord(root.outcomesAndLessons, file, 'outcomesAndLessons');
   const lab = assertRecord(root.explorationLab, file, 'explorationLab');
@@ -893,6 +928,56 @@ function validateAgentFactoryContent(raw: unknown): AgentFactoryContent {
           'twoTierArchitecture.tradeoff.segments',
         ),
       },
+    },
+    systemInAction: {
+      id: assertString(systemInAction.id, file, 'systemInAction.id'),
+      label: assertString(systemInAction.label, file, 'systemInAction.label'),
+      title: assertString(systemInAction.title, file, 'systemInAction.title'),
+      intro: assertString(systemInAction.intro, file, 'systemInAction.intro'),
+      screenshots: assertArray(
+        systemInAction.screenshots,
+        file,
+        'systemInAction.screenshots',
+      ).map((s, i) => {
+        const obj = assertRecord(s, file, `systemInAction.screenshots[${i}]`);
+        return {
+          label: assertString(obj.label, file, `systemInAction.screenshots[${i}].label`),
+          src: assertString(obj.src, file, `systemInAction.screenshots[${i}].src`),
+          width: assertNumber(obj.width, file, `systemInAction.screenshots[${i}].width`),
+          height: assertNumber(obj.height, file, `systemInAction.screenshots[${i}].height`),
+          alt: assertString(obj.alt, file, `systemInAction.screenshots[${i}].alt`),
+          caption: assertString(obj.caption, file, `systemInAction.screenshots[${i}].caption`),
+        };
+      }),
+    },
+    capabilities: {
+      id: assertString(capabilities.id, file, 'capabilities.id'),
+      label: assertString(capabilities.label, file, 'capabilities.label'),
+      title: assertString(capabilities.title, file, 'capabilities.title'),
+      cards: assertArray(capabilities.cards, file, 'capabilities.cards').map((c, i) => {
+        const obj = assertRecord(c, file, `capabilities.cards[${i}]`);
+        const icon = assertString(obj.icon, file, `capabilities.cards[${i}].icon`);
+        if (
+          icon !== 'workflow' &&
+          icon !== 'shield-check' &&
+          icon !== 'layers' &&
+          icon !== 'zap' &&
+          icon !== 'layout-dashboard' &&
+          icon !== 'rocket'
+        ) {
+          fail(file, `capabilities.cards[${i}].icon`, `unexpected icon "${icon}"`);
+        }
+        return {
+          index: assertString(obj.index, file, `capabilities.cards[${i}].index`),
+          title: assertString(obj.title, file, `capabilities.cards[${i}].title`),
+          description: assertString(
+            obj.description,
+            file,
+            `capabilities.cards[${i}].description`,
+          ),
+          icon,
+        };
+      }),
     },
     governanceAndGuardrails: {
       id: assertString(governance.id, file, 'governanceAndGuardrails.id'),

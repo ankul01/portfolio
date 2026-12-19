@@ -1,11 +1,31 @@
 import type { Metadata } from 'next';
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Layers,
+  LayoutDashboard,
+  Rocket,
+  ShieldCheck,
+  Workflow,
+  Zap,
+} from 'lucide-react';
 import { Fragment } from 'react';
 import Layout from '@/components/Layout';
 import { RichText } from '@/components/RichText';
-import { getAgentFactoryContent } from '@/lib/content';
+import { getAgentFactoryContent, type CapabilityIconName } from '@/lib/content';
 
 const af = getAgentFactoryContent();
+
+const capabilityIcons: Record<CapabilityIconName, typeof Workflow> = {
+  workflow: Workflow,
+  'shield-check': ShieldCheck,
+  layers: Layers,
+  zap: Zap,
+  'layout-dashboard': LayoutDashboard,
+  rocket: Rocket,
+};
 
 export const metadata: Metadata = {
   title: af.metadata.title,
@@ -21,6 +41,51 @@ function SectionHeading({ label, title }: { label?: string; title: string }) {
       {label ? <p className="eyebrow mb-2">{label}</p> : null}
       <h2 className="text-2xl font-semibold text-foreground">{title}</h2>
     </div>
+  );
+}
+
+function ScreenshotFrame({
+  label,
+  src,
+  width,
+  height,
+  alt,
+  caption,
+}: {
+  label: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}) {
+  return (
+    <figure className="min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_3px_rgba(15,23,42,0.06),0_8px_24px_rgba(15,23,42,0.04)]">
+      <div className="flex items-center gap-2.5 border-b border-border bg-surface px-3 py-2.5 sm:px-4">
+        <span className="flex gap-1" aria-hidden>
+          <span className="size-2 rounded-full bg-border-strong/60" />
+          <span className="size-2 rounded-full bg-border-strong/45" />
+          <span className="size-2 rounded-full bg-border-strong/30" />
+        </span>
+        <span className="metric truncate text-[0.6875rem] tracking-[0.04em] text-muted-foreground uppercase">
+          {label}
+        </span>
+      </div>
+      <div className="bg-background p-1 sm:p-1.5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          width={width}
+          height={height}
+          alt={alt}
+          loading="lazy"
+          className="block h-auto w-full"
+        />
+      </div>
+      <figcaption className="border-t border-border px-4 py-3 text-[0.8125rem] leading-relaxed text-ink-secondary italic sm:px-5 sm:py-4 sm:text-sm">
+        {caption}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -166,7 +231,45 @@ export default function AgentFactoryPage() {
         </div>
       </section>
 
-      {/* 4. Governance & Guardrails */}
+      {/* 4. System in Action */}
+      <section id={af.systemInAction.id} className="scroll-mt-24 pt-12 sm:pt-16">
+        <SectionHeading label={af.systemInAction.label} title={af.systemInAction.title} />
+        <p className="mb-8 max-w-[72ch] text-[0.9375rem] leading-relaxed text-ink-secondary sm:text-base">
+          {af.systemInAction.intro}
+        </p>
+
+        <div className="space-y-10 sm:space-y-12">
+          {af.systemInAction.screenshots.map((shot) => (
+            <ScreenshotFrame key={shot.src} {...shot} />
+          ))}
+        </div>
+      </section>
+
+      {/* 5. Key Capabilities */}
+      <section id={af.capabilities.id} className="scroll-mt-24 pt-12 sm:pt-16">
+        <SectionHeading label={af.capabilities.label} title={af.capabilities.title} />
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {af.capabilities.cards.map((card) => {
+            const Icon = capabilityIcons[card.icon];
+            return (
+              <article key={card.index} className="flex flex-col bg-card p-5 sm:p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="metric text-sm text-muted-foreground">{card.index}</span>
+                  <Icon aria-hidden className="size-4 shrink-0 text-primary/80" />
+                </div>
+                <h3 className="mt-3 text-base font-semibold tracking-normal text-foreground">
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-secondary">
+                  {card.description}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 6. Governance & Guardrails */}
       <section id={af.governanceAndGuardrails.id} className="scroll-mt-24 pt-12 sm:pt-16">
         <SectionHeading
           label={af.governanceAndGuardrails.label}

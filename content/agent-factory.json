@@ -82,6 +82,81 @@
       ]
     }
   },
+  "systemInAction": {
+    "id": "system-in-action",
+    "label": "Production captures",
+    "title": "System in Action",
+    "intro": "Sanitized screenshots from live Tier 1 CI governance and the Tier 2 control plane — illustrating how engineering leads track governed requirement lifecycles end to end.",
+    "screenshots": [
+      {
+        "label": "Tier 2 · Control Plane Dashboard",
+        "src": "/images/agent-factory-dashboard.png",
+        "width": 1483,
+        "height": 1478,
+        "alt": "Agent Factory Mission Control dashboard showing pipeline table with requirement statuses, plan approvals, code PRs, review gates, and deployment links",
+        "caption": "Tier 2 Control Plane (Next.js, Drizzle, Neon, Vercel): Gives engineering leads single-pane visibility into requirement lifecycles, human approval gates, PR status, and deployments."
+      },
+      {
+        "label": "Tier 2 · Requirement Plan & Lifecycle",
+        "src": "/images/agent-factory-task-detail.png",
+        "width": 1483,
+        "height": 1407,
+        "alt": "Agent Factory task detail view with versioned plan tasks, file scope list, and human approval history for a requirement",
+        "caption": "Spec-First Requirement Breakdown: Tracks each requirement from backlog to deployment with atomic multi-service plan tasks, file-level scope, and versioned human approval history."
+      },
+      {
+        "label": "Tier 1 · GitHub Actions Governance",
+        "src": "/images/agent-factory-governance.png",
+        "width": 1270,
+        "height": 1072,
+        "alt": "GitHub pull request checks showing Agent Factory Tier 1 workflows including plan approval, AI PR review, protected paths, and secret scanning on a merged PR",
+        "caption": "Tier 1 CI Governance (GitHub Actions): Enforces fail-closed plan approval, automated AI PR review, protected paths, and secret scanning directly inside standard GitHub workflows."
+      }
+    ]
+  },
+  "capabilities": {
+    "id": "capabilities",
+    "label": "Core architecture",
+    "title": "Key Capabilities Shipped",
+    "cards": [
+      {
+        "index": "01",
+        "title": "Spec-First Governed SDLC",
+        "description": "Enforces end-to-end plan → revise → human approve → code → AI review → /fix lifecycles via reusable GitHub Actions workflows.",
+        "icon": "workflow"
+      },
+      {
+        "index": "02",
+        "title": "Fail-Closed Guardrails & Security",
+        "description": "Mandatory human sign-off before coding, protected-path rules preventing agents from modifying CI governance, and automated Gitleaks secret scanning.",
+        "icon": "shield-check"
+      },
+      {
+        "index": "03",
+        "title": "Model-Decoupled Architecture",
+        "description": "Decouples workflow orchestration from specific LLM backends through modular provider adapters (Gemini, Ollama, custom CLI), avoiding single-vendor lock-in.",
+        "icon": "layers"
+      },
+      {
+        "index": "04",
+        "title": "Zero-Cost Tier 1 Bootstrap",
+        "description": "Single-command install.sh onboarding lets any repository adopt the governed pipeline at $0 infrastructure cost.",
+        "icon": "zap"
+      },
+      {
+        "index": "05",
+        "title": "Tier 2 Full-Stack Control Plane",
+        "description": "Next.js, Drizzle ORM, Neon Postgres, and Vercel dashboard syncing GitHub webhooks, requirement backlogs, and deployment status.",
+        "icon": "layout-dashboard"
+      },
+      {
+        "index": "06",
+        "title": "Proven End-to-End Dogfooding",
+        "description": "Validated across real Spring Boot, Python/FastAPI, and Next.js repositories (~40 tasks, ~275 PRs shipped), including running its own releases.",
+        "icon": "rocket"
+      }
+    ]
+  },
   "governanceAndGuardrails": {
     "id": "governance-and-guardrails",
     "label": "Production controls",
